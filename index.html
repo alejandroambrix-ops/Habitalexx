@@ -6,9 +6,9 @@
     <title>Habitalexx - Sube de Nivel tu Vida y Negocio</title>
     <meta name="theme-color" content="#080c14">
     <meta name="description" content="Sube de nivel tu vida y negocio con Habitalexx.">
-    <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
-    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png">
+    <link rel="apple-touch-icon" href="/icons/icon-192.png">
     <style>
         /* =====================================================================
            ESTILOS AUTOCONTENIDOS (SIN DEPENDENCIAS EXTERNAS OBLIGATORIAS)
@@ -3054,7 +3054,7 @@
         });
         if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
             window.addEventListener('load', () => {
-                navigator.serviceWorker.register('./service-worker.js').catch(err => console.error('No se pudo registrar el Service Worker', err));
+                navigator.serviceWorker.register('/service-worker.js', { scope: '/' }).catch(err => console.error('No se pudo registrar el Service Worker', err));
             });
         }
 
