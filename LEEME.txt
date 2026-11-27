@@ -1,0 +1,35 @@
+HABITALEXX — PWA INSTALABLE PARA ANDROID
+
+CONTENIDO
+- index.html: tu aplicación Habitalexx original, con el botón de instalación y el registro del Service Worker.
+- manifest.json: nombre, iconos, orientación y modo de aplicación.
+- service-worker.js: guarda la aplicación y sus iconos para abrirla sin conexión después de la primera carga.
+- icons/: iconos de 192 y 512 px, incluido el icono adaptable (maskable).
+- _headers: evita que Netlify mantenga una copia antigua del Service Worker.
+
+PUBLICAR GRATIS EN NETLIFY (DESDE ANDROID O COMPUTADORA)
+1. Descarga y descomprime Habitalexx_PWA_instalable.zip.
+2. Entra a https://app.netlify.com/drop desde Chrome.
+3. Inicia sesión o crea una cuenta gratuita de Netlify.
+4. Arrastra la carpeta habitalexx_pwa (o selecciona todos los archivos que contiene) al área de publicación. IMPORTANTE: index.html, manifest.json, service-worker.js, _headers e icons deben quedar en la raíz del sitio; no publiques únicamente el ZIP.
+5. Netlify te dará una dirección parecida a https://nombre-aleatorio.netlify.app. Ábrela y comprueba que Habitalexx cargue.
+
+INSTALAR EN REDMI NOTE 13 PRO
+1. Abre la dirección HTTPS de Netlify en Google Chrome (no desde el navegador interno de otra aplicación).
+2. Espera unos segundos a que termine de cargar. Si aparece el botón «＋ Instalar» dentro de Habitalexx, tócalo y confirma.
+3. Si no aparece el botón, abre el menú ⋮ de Chrome y selecciona «Instalar aplicación» o «Añadir a pantalla de inicio» (el texto puede variar según la versión de Chrome).
+4. Confirma. Habitalexx aparecerá como icono en la pantalla de inicio y abrirá en modo aplicación.
+
+USO SIN CONEXIÓN Y DATOS
+- Abre Habitalexx al menos una vez con internet para que se guarden los archivos necesarios. Después podrás abrir la aplicación sin conexión.
+- El progreso se conserva mediante localStorage del navegador. El Service Worker guarda los archivos de la aplicación, no sustituye el almacenamiento de la partida.
+- Para minimizar el riesgo de perder progreso, usa periódicamente la función de exportar respaldo JSON dentro de Habitalexx.
+- No borres los datos/almacenamiento del sitio de Chrome: eso puede eliminar la partida guardada.
+- La partida no se sincroniza automáticamente entre distintos teléfonos o navegadores. Usa exportar/importar JSON para trasladarla.
+
+ACTUALIZACIONES
+Cuando publiques una nueva versión, vuelve a subir la carpeta completa a Netlify. El Service Worker usa una versión de caché nueva para aplicar los archivos actualizados. Cierra y vuelve a abrir Habitalexx con conexión.
+
+NOTAS
+- La instalación PWA requiere HTTPS (Netlify lo proporciona gratuitamente) o localhost para pruebas.
+- Si ya tenías una versión anterior instalada, abre primero el sitio actualizado en Chrome y después vuelve a abrir la aplicación instalada.

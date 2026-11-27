@@ -1,0 +1,3072 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Habitalexx - Sube de Nivel tu Vida y Negocio</title>
+    <meta name="theme-color" content="#080c14">
+    <meta name="description" content="Sube de nivel tu vida y negocio con Habitalexx.">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <style>
+        /* =====================================================================
+           ESTILOS AUTOCONTENIDOS (SIN DEPENDENCIAS EXTERNAS OBLIGATORIAS)
+           ===================================================================== */
+        :root {
+            --bg-main: #080c14;
+            --bg-card: rgba(15, 23, 42, 0.92);
+            --bg-subcard: rgba(2, 6, 23, 0.72);
+            --border-subtle: rgba(51, 65, 85, 0.75);
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --text-muted: #64748b;
+            --purple: #8b5cf6;
+            --indigo: #4f46e5;
+            --gold: #fbbf24;
+            --emerald: #10b981;
+            --cyan: #06b6d4;
+            --rose: #f43f5e;
+            --sky: #38bdf8;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-main);
+            background-image:
+                radial-gradient(circle at 12% 10%, rgba(139, 92, 246, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 88% 20%, rgba(245, 158, 11, 0.10) 0%, transparent 42%),
+                radial-gradient(circle at 50% 90%, rgba(16, 185, 129, 0.09) 0%, transparent 45%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding-bottom: 104px;
+            user-select: none;
+            overscroll-behavior-y: contain;
+        }
+
+        .font-rpg {
+            font-family: Georgia, "Times New Roman", serif;
+            letter-spacing: 0.06em;
+        }
+
+        .container {
+            max-width: 520px;
+            margin: 0 auto;
+            padding: 16px 16px 0;
+        }
+
+        .hidden { display: none !important; }
+
+        /* Header Superior */
+        header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .brand-title {
+            font-size: 1.15rem;
+            font-weight: 900;
+            background: linear-gradient(90deg, #fde047, #f59e0b, #fbbf24);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-date {
+            font-size: 0.72rem;
+            color: var(--text-secondary);
+            font-weight: 500;
+            margin-top: 1px;
+        }
+
+        .hud-badges {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .hud-pill {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            padding: 6px 11px;
+            border-radius: 16px;
+            font-size: 0.78rem;
+            font-weight: 800;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+            transition: transform 0.2s ease;
+        }
+
+        .hud-streak {
+            background: rgba(67, 20, 7, 0.75);
+            border: 1px solid rgba(249, 115, 22, 0.45);
+            color: #fdba74;
+        }
+
+        .hud-gold {
+            background: rgba(69, 26, 3, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.5);
+            color: #fde047;
+        }
+
+        .gold-pop {
+            transform: scale(1.16);
+        }
+
+        /* Tarjeta del Héroe */
+        .hero-card {
+            background: var(--bg-card);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 26px;
+            padding: 16px;
+            margin-bottom: 14px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-top {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        @keyframes auraPulse {
+            0%, 100% { box-shadow: 0 0 16px var(--aura-color, rgba(139, 92, 246, 0.45)); }
+            50% { box-shadow: 0 0 28px var(--aura-color, rgba(139, 92, 246, 0.8)); }
+        }
+
+        .avatar-frame {
+            position: relative;
+            width: 82px;
+            height: 82px;
+            border-radius: 20px;
+            background: linear-gradient(180deg, #1e293b, #020617);
+            border: 2px solid rgba(167, 139, 250, 0.65);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            overflow: hidden;
+            animation: auraPulse 3s infinite ease-in-out;
+        }
+
+        .avatar-svg {
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 10px;
+        }
+
+        .level-badge {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(90deg, #6d28d9, #4f46e5, #6d28d9);
+            text-align: center;
+            padding: 2px 0;
+            font-size: 0.62rem;
+            font-weight: 900;
+            letter-spacing: 0.08em;
+            color: #fff;
+            border-top: 1px solid rgba(255, 255, 255, 0.22);
+        }
+
+        .hero-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .hero-name-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+        }
+
+        .hero-name-wrap {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            min-width: 0;
+        }
+
+        .hero-name {
+            font-size: 1.02rem;
+            font-weight: 800;
+            color: #fff;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .icon-btn {
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(71, 85, 105, 0.5);
+            color: var(--text-secondary);
+            border-radius: 9px;
+            padding: 5px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s;
+        }
+
+        .icon-btn:active { transform: scale(0.92); }
+
+        .rank-pill {
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-size: 0.65rem;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            background: rgba(88, 28, 135, 0.75);
+            border: 1px solid rgba(192, 132, 252, 0.45);
+            color: #e9d5ff;
+            flex-shrink: 0;
+        }
+
+        /* Barra XP */
+        .xp-section { margin-top: 10px; }
+
+        .xp-labels {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.7rem;
+            font-weight: 700;
+            margin-bottom: 4px;
+        }
+
+        .xp-track {
+            width: 100%;
+            height: 11px;
+            background: #020617;
+            border-radius: 999px;
+            padding: 2px;
+            border: 1px solid #1e293b;
+            overflow: hidden;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .xp-fill {
+            position: relative;
+            height: 100%;
+            border-radius: 999px;
+            background: linear-gradient(90deg, #7c3aed, #d946ef, #fbbf24);
+            transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+            overflow: hidden;
+        }
+
+        .xp-fill::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            animation: shimmer 2.4s infinite;
+        }
+
+        /* Progreso hacia el siguiente rango */
+        .rank-progress-box {
+            margin-top: 9px;
+            padding: 6px 10px;
+            border-radius: 12px;
+            background: rgba(2, 6, 23, 0.65);
+            border: 1px solid rgba(51, 65, 85, 0.6);
+        }
+
+        .rank-progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.66rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+            margin-bottom: 4px;
+        }
+
+        .rank-mini-track {
+            width: 100%;
+            height: 5px;
+            background: #0f172a;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .rank-mini-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #fbbf24);
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        /* Grid de 5 Estadísticas (4 personales + Negocio destacada) */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+            margin-top: 14px;
+            padding-top: 12px;
+            border-top: 1px solid rgba(30, 41, 59, 0.9);
+        }
+
+        .stat-box {
+            background: var(--bg-subcard);
+            border-radius: 15px;
+            padding: 8px 10px;
+            border: 1px solid rgba(51, 65, 85, 0.55);
+        }
+
+        .stat-box.stat-negocio {
+            grid-column: span 2;
+            background: linear-gradient(135deg, rgba(69, 26, 3, 0.45), rgba(6, 78, 59, 0.45));
+            border: 1px solid rgba(251, 191, 36, 0.45);
+        }
+
+        .stat-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        .stat-lvl {
+            font-size: 0.72rem;
+            font-weight: 900;
+            color: #fff;
+        }
+
+        .stat-bar-track {
+            width: 100%;
+            height: 5px;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .stat-bar-fill {
+            height: 100%;
+            border-radius: 999px;
+            transition: width 0.35s ease;
+        }
+
+        /* Navegación Principal de 3 Pestañas */
+        .main-tabs {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 6px;
+            background: rgba(15, 23, 42, 0.92);
+            padding: 6px;
+            border-radius: 18px;
+            border: 1px solid #1e293b;
+            margin-bottom: 14px;
+        }
+
+        .tab-btn {
+            padding: 10px 6px;
+            border-radius: 13px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .tab-btn.active-quests {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+            font-weight: 800;
+            box-shadow: 0 4px 12px rgba(124, 58, 237, 0.35);
+        }
+
+        .tab-btn.active-sidequests {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #020617;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.35);
+        }
+
+        .tab-btn.active-shop {
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: #020617;
+            font-weight: 900;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .tab-badge {
+            padding: 1px 6px;
+            border-radius: 999px;
+            font-size: 0.62rem;
+            font-weight: 900;
+            background: rgba(6, 182, 212, 0.25);
+            color: #67e8f9;
+            border: 1px solid rgba(6, 182, 212, 0.45);
+        }
+
+        .tab-btn.active-sidequests .tab-badge {
+            background: rgba(2, 6, 23, 0.25);
+            color: #020617;
+            border-color: rgba(2, 6, 23, 0.35);
+        }
+
+        /* Subfiltros de momento del día */
+        .progress-summary {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+            padding: 0 4px;
+            margin-bottom: 10px;
+        }
+
+        .filter-bar {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 5px;
+            background: rgba(15, 23, 42, 0.85);
+            padding: 5px;
+            border-radius: 16px;
+            border: 1px solid rgba(30, 41, 59, 0.9);
+            margin-bottom: 14px;
+        }
+
+        .filter-btn {
+            padding: 8px 4px;
+            border-radius: 11px;
+            border: none;
+            background: transparent;
+            color: var(--text-secondary);
+            font-size: 0.72rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.18s;
+        }
+
+        .filter-btn.active {
+            background: #1e293b;
+            color: #fde047;
+            font-weight: 800;
+        }
+
+        /* Tarjetas de Hábitos y Misiones */
+        .card-list {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .quest-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            padding: 14px;
+            border-radius: 22px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #1e293b;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+            transition: all 0.2s ease;
+        }
+
+        .quest-card.is-negocio {
+            border-color: rgba(251, 191, 36, 0.35);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(69, 26, 3, 0.22));
+        }
+
+        .quest-card.completed {
+            background: rgba(15, 23, 42, 0.5);
+            border-color: rgba(16, 185, 129, 0.32);
+        }
+
+        .quest-click-area {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex: 1;
+            min-width: 0;
+            cursor: pointer;
+        }
+
+        .check-box {
+            width: 28px;
+            height: 28px;
+            border-radius: 10px;
+            border: 2px solid #475569;
+            background: #020617;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all 0.2s;
+        }
+
+        .quest-card.completed .check-box {
+            background: #10b981;
+            border-color: #34d399;
+            color: #020617;
+            transform: scale(1.05);
+        }
+
+        .quest-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .quest-title {
+            font-size: 0.88rem;
+            font-weight: 700;
+            line-height: 1.32;
+            color: #f1f5f9;
+            word-break: break-word;
+        }
+
+        .quest-card.completed .quest-title {
+            text-decoration: line-through;
+            color: #64748b;
+        }
+
+        /* Progreso de repeticiones múltiples en hábitos */
+        .rep-progress-wrap {
+            margin-top: 8px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rep-bar-track {
+            flex: 1;
+            height: 6px;
+            background: #020617;
+            border-radius: 999px;
+            overflow: hidden;
+            border: 1px solid rgba(51, 65, 85, 0.7);
+        }
+
+        .rep-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #38bdf8, #34d399);
+            border-radius: 999px;
+            transition: width 0.25s ease;
+        }
+
+        .rep-counter-label {
+            font-size: 0.68rem;
+            font-weight: 900;
+            color: #67e8f9;
+            font-family: monospace;
+            flex-shrink: 0;
+        }
+
+        .btn-step-plus {
+            padding: 8px 11px;
+            border-radius: 12px;
+            border: 1px solid rgba(56, 189, 248, 0.45);
+            background: linear-gradient(135deg, rgba(14, 165, 233, 0.25), rgba(79, 70, 229, 0.25));
+            color: #e0f2fe;
+            font-size: 0.76rem;
+            font-weight: 900;
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: transform 0.14s, background 0.15s;
+        }
+
+        .btn-step-plus:active {
+            transform: scale(0.92);
+            background: rgba(56, 189, 248, 0.45);
+        }
+
+        .quest-card.completed .btn-step-plus {
+            opacity: 0.35;
+            pointer-events: none;
+        }
+
+        /* Chips rápidos en formularios */
+        .quick-chips-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
+        }
+
+        .chip-btn {
+            padding: 5px 10px;
+            border-radius: 10px;
+            border: 1px solid #334155;
+            background: #020617;
+            color: #cbd5e1;
+            font-size: 0.7rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.14s;
+        }
+
+        .chip-btn.active {
+            border-color: #38bdf8;
+            background: rgba(14, 165, 233, 0.22);
+            color: #67e8f9;
+        }
+
+        .tags-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 5px;
+            margin-top: 6px;
+        }
+
+        .tag {
+            padding: 2px 7px;
+            border-radius: 8px;
+            font-size: 0.64rem;
+            font-weight: 800;
+            border: 1px solid transparent;
+        }
+
+        .tag-fuerza { color: #fda4af; background: rgba(136, 19, 55, 0.45); border-color: rgba(244, 63, 94, 0.35); }
+        .tag-intelecto { color: #7dd3fc; background: rgba(12, 74, 110, 0.45); border-color: rgba(56, 189, 248, 0.35); }
+        .tag-disciplina { color: #d8b4fe; background: rgba(88, 28, 135, 0.45); border-color: rgba(168, 85, 247, 0.35); }
+        .tag-energia { color: #6ee7b7; background: rgba(6, 78, 59, 0.45); border-color: rgba(16, 185, 129, 0.35); }
+        .tag-negocio { color: #fde047; background: rgba(120, 53, 15, 0.55); border-color: rgba(251, 191, 36, 0.5); }
+
+        .tag-bonus-gold {
+            color: #020617;
+            background: linear-gradient(90deg, #fbbf24, #34d399);
+            font-weight: 900;
+            letter-spacing: 0.02em;
+        }
+
+        .tag-reward {
+            color: #cbd5e1;
+            background: rgba(30, 41, 59, 0.85);
+            border-color: rgba(71, 85, 105, 0.45);
+        }
+
+        .tag-time {
+            font-size: 0.64rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .card-actions {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            flex-shrink: 0;
+        }
+
+        .action-icon-btn {
+            padding: 8px;
+            border-radius: 11px;
+            border: none;
+            background: transparent;
+            color: #64748b;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .action-icon-btn:hover { background: rgba(30, 41, 59, 0.8); color: #e2e8f0; }
+        .action-icon-btn.del:hover { background: rgba(136, 19, 55, 0.35); color: #fb7185; }
+
+        /* Banner informativo en Secundarias y Tienda */
+        .section-banner {
+            background: rgba(8, 51, 68, 0.35);
+            border: 1px solid rgba(6, 182, 212, 0.32);
+            border-radius: 22px;
+            padding: 14px 16px;
+            margin-bottom: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .section-banner.shop-banner {
+            background: rgba(69, 26, 3, 0.35);
+            border-color: rgba(245, 158, 11, 0.35);
+        }
+
+        /* Misiones Secundarias */
+        .sidequest-card {
+            padding: 15px;
+            border-radius: 22px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid rgba(6, 182, 212, 0.28);
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+        }
+
+        .sidequest-card.is-negocio {
+            border-color: rgba(251, 191, 36, 0.45);
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.96), rgba(69, 26, 3, 0.25));
+        }
+
+        .sidequest-footer {
+            margin-top: 12px;
+            padding-top: 10px;
+            border-top: 1px solid rgba(30, 41, 59, 0.9);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .btn-complete-sq {
+            padding: 9px 15px;
+            border-radius: 14px;
+            border: none;
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #020617;
+            font-size: 0.75rem;
+            font-weight: 900;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(6, 182, 212, 0.28);
+            transition: transform 0.15s;
+        }
+
+        .btn-complete-sq:active { transform: scale(0.94); }
+
+        /* Historial colapsable */
+        .collapse-toggle {
+            width: 100%;
+            margin-top: 18px;
+            padding: 12px 15px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.85);
+            border: 1px solid #1e293b;
+            color: var(--text-secondary);
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        /* Tienda */
+        .reward-card {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 14px;
+            border-radius: 22px;
+            background: rgba(15, 23, 42, 0.95);
+            border: 1px solid #1e293b;
+        }
+
+        .reward-icon-box {
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: rgba(69, 26, 3, 0.65);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.35rem;
+            flex-shrink: 0;
+        }
+
+        .btn-buy {
+            padding: 9px 14px;
+            border-radius: 14px;
+            border: none;
+            font-size: 0.75rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .btn-buy.can-afford {
+            background: linear-gradient(135deg, #fbbf24, #eab308);
+            color: #020617;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.25);
+        }
+
+        .btn-buy.cant-afford {
+            background: #1e293b;
+            color: #64748b;
+            cursor: not-allowed;
+        }
+
+        /* Botón Nuevo Día */
+        .reset-wrap {
+            margin-top: 22px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .btn-reset-day {
+            display: inline-flex;
+            align-items: center;
+            gap: 7px;
+            padding: 11px 18px;
+            border-radius: 16px;
+            background: rgba(15, 23, 42, 0.88);
+            border: 1px solid #1e293b;
+            color: var(--text-secondary);
+            font-size: 0.76rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-reset-day:active { transform: scale(0.96); }
+
+        /* Estado Vacío */
+        .empty-state {
+            text-align: center;
+            padding: 32px 18px;
+            background: rgba(15, 23, 42, 0.65);
+            border: 1px dashed #334155;
+            border-radius: 24px;
+            margin-top: 8px;
+        }
+
+        /* Barra Flotante Inferior (FAB) */
+        .bottom-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 14px 16px 18px;
+            background: linear-gradient(to top, #080c14 65%, rgba(8, 12, 20, 0));
+            z-index: 30;
+            pointer-events: none;
+        }
+
+        .bottom-inner {
+            max-width: 520px;
+            margin: 0 auto;
+            pointer-events: auto;
+        }
+
+        .fab-btn {
+            width: 100%;
+            padding: 15px 20px;
+            border-radius: 18px;
+            border: none;
+            font-size: 0.88rem;
+            font-weight: 900;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: transform 0.15s;
+        }
+
+        .fab-btn:active { transform: scale(0.97); }
+
+        .fab-quests {
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+            box-shadow: 0 8px 22px rgba(124, 58, 237, 0.4);
+        }
+
+        .fab-sidequests {
+            background: linear-gradient(135deg, #06b6d4, #2563eb);
+            color: #020617;
+            box-shadow: 0 8px 22px rgba(6, 182, 212, 0.35);
+        }
+
+        .fab-shop {
+            background: linear-gradient(135deg, #f59e0b, #eab308);
+            color: #020617;
+            box-shadow: 0 8px 22px rgba(245, 158, 11, 0.35);
+        }
+
+        /* Modales */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(4px);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            padding: 14px;
+        }
+
+        @media (min-width: 540px) {
+            .modal-backdrop { align-items: center; }
+        }
+
+        .modal-box {
+            width: 100%;
+            max-width: 440px;
+            background: #0f172a;
+            border: 1px solid rgba(139, 92, 246, 0.35);
+            border-radius: 26px;
+            padding: 20px;
+            box-shadow: 0 24px 48px rgba(0, 0, 0, 0.65);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 14px;
+        }
+
+        .modal-title {
+            font-size: 1.05rem;
+            font-weight: 800;
+            color: #fff;
+        }
+
+        .form-group { margin-bottom: 13px; }
+
+        .form-label {
+            display: block;
+            font-size: 0.68rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-secondary);
+            margin-bottom: 6px;
+        }
+
+        .form-input, .form-select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 15px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            color: #fff;
+            font-size: 0.86rem;
+            font-weight: 600;
+            outline: none;
+        }
+
+        .form-input:focus, .form-select:focus {
+            border-color: #8b5cf6;
+        }
+
+        /* Selectores tipo Radio Cards */
+        .radio-grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 8px;
+        }
+
+        .radio-grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .radio-option input {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .radio-card {
+            display: block;
+            padding: 10px 8px;
+            border-radius: 14px;
+            background: #020617;
+            border: 1px solid #1e293b;
+            font-size: 0.74rem;
+            font-weight: 700;
+            color: #cbd5e1;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .radio-card small {
+            display: block;
+            font-size: 0.62rem;
+            font-weight: 500;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .radio-option input:checked + .radio-card {
+            border-color: #8b5cf6;
+            background: rgba(88, 28, 135, 0.35);
+            color: #fff;
+        }
+
+        .radio-option.negocio-opt {
+            grid-column: span 2;
+        }
+
+        .radio-option.negocio-opt input:checked + .radio-card {
+            border-color: #fbbf24;
+            background: linear-gradient(135deg, rgba(120, 53, 15, 0.55), rgba(6, 78, 59, 0.5));
+            color: #fde047;
+        }
+
+        .modal-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 16px;
+        }
+
+        .btn-secondary {
+            flex: 1;
+            padding: 13px;
+            border-radius: 15px;
+            border: none;
+            background: #1e293b;
+            color: #cbd5e1;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            flex: 1;
+            padding: 13px;
+            border-radius: 15px;
+            border: none;
+            background: linear-gradient(135deg, #7c3aed, #4f46e5);
+            color: #fff;
+            font-size: 0.82rem;
+            font-weight: 800;
+            cursor: pointer;
+        }
+
+        /* Animación flotante +XP / +Oro */
+        @keyframes floatUpFade {
+            0% { opacity: 1; transform: translate(-50%, 0) scale(0.9); }
+            25% { opacity: 1; transform: translate(-50%, -14px) scale(1.06); }
+            100% { opacity: 0; transform: translate(-50%, -56px) scale(1); }
+        }
+
+        .floating-reward {
+            position: fixed;
+            pointer-events: none;
+            z-index: 100;
+            font-size: 0.85rem;
+            font-weight: 900;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+            animation: floatUpFade 1.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+            white-space: nowrap;
+        }
+
+        /* Confeti */
+        @keyframes confettiFall {
+            0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(105vh) rotate(720deg); opacity: 0; }
+        }
+
+        .confetti-piece {
+            position: fixed;
+            top: -12px;
+            width: 10px;
+            height: 14px;
+            border-radius: 3px;
+            z-index: 95;
+            pointer-events: none;
+            animation: confettiFall linear forwards;
+        }
+
+        /* Toast */
+        .toast {
+            position: fixed;
+            top: 16px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 90;
+            background: #0f172a;
+            border: 1px solid #334155;
+            color: #fff;
+            padding: 10px 16px;
+            border-radius: 16px;
+            font-size: 0.76rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+        }
+
+        .pwa-install-btn {
+            border: 1px solid rgba(251, 191, 36, .55);
+            background: linear-gradient(135deg, rgba(139, 92, 246, .22), rgba(245, 158, 11, .18));
+            color: #fde68a; border-radius: 999px; padding: 8px 11px;
+            font-size: .72rem; font-weight: 800; cursor: pointer; white-space: nowrap;
+        }
+        .pwa-install-btn:active { transform: scale(.97); }
+        .pwa-install-help { margin: -4px 0 12px; color: #94a3b8; font-size: .72rem; line-height: 1.4; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- HEADER SUPERIOR -->
+        <header>
+            <div class="brand">
+                <span style="font-size: 1.4rem;">⚔️</span>
+                <div>
+                    <h1 class="font-rpg brand-title">HABITALEXX</h1>
+                    <p id="current-date" class="brand-date">Cargando...</p>
+                </div>
+            </div>
+
+            <button id="pwa-install-button" class="pwa-install-btn" type="button" hidden>＋ Instalar</button>
+
+            <div class="hud-badges">
+                <div class="hud-pill hud-streak" title="Racha diaria">
+                    <span>🔥</span>
+                    <span id="streak-count">0</span>
+                </div>
+                <div id="gold-pill" class="hud-pill hud-gold" title="Monedas de Oro disponibles">
+                    <span>🪙</span>
+                    <span id="gold-count">0</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- TARJETA DEL HÉROE -->
+        <section class="hero-card">
+            <div class="hero-top">
+                <div id="avatar-frame" class="avatar-frame">
+                    <div id="avatar-svg-container" class="avatar-svg"></div>
+                    <div class="level-badge">NVL <span id="hero-level">1</span></div>
+                </div>
+
+                <div class="hero-info">
+                    <div class="hero-name-row">
+                        <div class="hero-name-wrap">
+                            <h2 id="hero-name" class="hero-name">Aventurero</h2>
+                            <button onclick="openNameModal()" class="icon-btn" aria-label="Editar perfil y respaldo" title="Perfil y respaldo JSON">
+                                <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" viewBox="0 0 24 24">
+                                    <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                    <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <span id="hero-rank" class="rank-pill">Novato</span>
+                    </div>
+
+                    <!-- Barra de XP -->
+                    <div class="xp-section">
+                        <div class="xp-labels">
+                            <span style="color: #c4b5fd;">✨ Experiencia</span>
+                            <span id="xp-text" style="color: #cbd5e1; font-family: monospace;">0 / 100 XP</span>
+                        </div>
+                        <div class="xp-track">
+                            <div id="xp-bar" class="xp-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+
+                    <!-- Progreso hacia el siguiente rango -->
+                    <div class="rank-progress-box">
+                        <div class="rank-progress-header">
+                            <span id="next-rank-label">Siguiente rango: Aprendiz (Nvl 3)</span>
+                            <span id="next-rank-pct" style="color: #fbbf24;">0%</span>
+                        </div>
+                        <div class="rank-mini-track">
+                            <div id="next-rank-bar" class="rank-mini-fill" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5 Estadísticas RPG (Incluyendo Negocio 💰) -->
+            <div class="stats-grid">
+                <div class="stat-box">
+                    <div class="stat-top">
+                        <span class="stat-label" style="color: #fda4af;">💪 Fuerza</span>
+                        <span id="stat-fuerza" class="stat-lvl">Nvl 1</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div id="bar-fuerza" class="stat-bar-fill" style="width: 0%; background: #f43f5e;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-top">
+                        <span class="stat-label" style="color: #7dd3fc;">🧠 Intelecto</span>
+                        <span id="stat-intelecto" class="stat-lvl">Nvl 1</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div id="bar-intelecto" class="stat-bar-fill" style="width: 0%; background: #38bdf8;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-top">
+                        <span class="stat-label" style="color: #d8b4fe;">🛡️ Disciplina</span>
+                        <span id="stat-disciplina" class="stat-lvl">Nvl 1</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div id="bar-disciplina" class="stat-bar-fill" style="width: 0%; background: #a855f7;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-top">
+                        <span class="stat-label" style="color: #6ee7b7;">⚡ Energía</span>
+                        <span id="stat-energia" class="stat-lvl">Nvl 1</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div id="bar-energia" class="stat-bar-fill" style="width: 0%; background: #10b981;"></div>
+                    </div>
+                </div>
+
+                <div class="stat-box stat-negocio">
+                    <div class="stat-top">
+                        <span class="stat-label" style="color: #fde047;">💰 Negocio <span style="font-size: 0.6rem; color: #6ee7b7; text-transform: none;">(+50% Oro en misiones)</span></span>
+                        <span id="stat-negocio" class="stat-lvl" style="color: #fde047;">Nvl 1</span>
+                    </div>
+                    <div class="stat-bar-track">
+                        <div id="bar-negocio" class="stat-bar-fill" style="width: 0%; background: linear-gradient(90deg, #fbbf24, #10b981);"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- PESTAÑAS PRINCIPALES -->
+        <div class="main-tabs">
+            <button id="tab-quests" onclick="switchMainView('quests')" class="tab-btn active-quests">
+                ⚔️ Hábitos Diarios
+            </button>
+            <button id="tab-sidequests" onclick="switchMainView('sidequests')" class="tab-btn">
+                🛠️ Secundarias
+                <span id="sidequests-badge" class="tab-badge hidden">0</span>
+            </button>
+            <button id="tab-shop" onclick="switchMainView('shop')" class="tab-btn">
+                🛒 Tienda
+            </button>
+        </div>
+
+        <!-- =========================================================
+             VISTA 1: HÁBITOS DIARIOS
+             ========================================================= -->
+        <div id="view-quests">
+            <div class="progress-summary">
+                <span id="quests-progress-text">Hábitos hoy: 0/0</span>
+                <span id="quests-progress-pct" style="color: #34d399; font-weight: 800;">0%</span>
+            </div>
+
+            <nav class="filter-bar">
+                <button onclick="setFilter('Todas')" data-filter="Todas" class="filter-btn active">Todas</button>
+                <button onclick="setFilter('Mañana')" data-filter="Mañana" class="filter-btn">☀️ Mañana</button>
+                <button onclick="setFilter('Tarde')" data-filter="Tarde" class="filter-btn">🌤️ Tarde</button>
+                <button onclick="setFilter('Noche')" data-filter="Noche" class="filter-btn">🌙 Noche</button>
+            </nav>
+
+            <main id="quest-list" class="card-list"></main>
+
+            <div id="empty-quests" class="empty-state hidden">
+                <p style="font-size: 1.8rem; margin-bottom: 6px;">🗺️</p>
+                <p style="font-size: 0.88rem; font-weight: 800;">Sin hábitos en esta sección</p>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">Toca "+ Nuevo Hábito" abajo para agregar uno.</p>
+            </div>
+
+            <div class="reset-wrap">
+                <button onclick="openResetModal()" class="btn-reset-day">
+                    <span>🌅</span> Nuevo Día (Reiniciar Hábitos)
+                </button>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             VISTA 2: MISIONES SECUNDARIAS
+             ========================================================= -->
+        <div id="view-sidequests" class="hidden">
+            <div class="section-banner">
+                <div>
+                    <h3 style="font-size: 0.88rem; font-weight: 800; color: #67e8f9;">🛠️ Misiones Secundarias</h3>
+                    <p style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px;">Tareas únicas como reparar algo o pendientes del negocio. ¡Dan +50% oro extra si son de Negocio!</p>
+                </div>
+                <div style="text-align: right; flex-shrink: 0;">
+                    <span style="font-size: 0.62rem; text-transform: uppercase; font-weight: 800; color: var(--text-secondary); display: block;">Activas</span>
+                    <span id="sidequests-active-count" style="font-size: 1.15rem; font-weight: 900; color: #67e8f9;">0</span>
+                </div>
+            </div>
+
+            <div id="sidequest-list" class="card-list"></div>
+
+            <div id="empty-sidequests" class="empty-state hidden">
+                <p style="font-size: 1.8rem; margin-bottom: 6px;">🔧</p>
+                <p style="font-size: 0.88rem; font-weight: 800;">Sin misiones secundarias activas</p>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">Crea una misión para reparar algo o impulsar tu negocio.</p>
+            </div>
+
+            <div id="completed-sidequests-section" class="hidden">
+                <button onclick="toggleCompletedSideQuests()" class="collapse-toggle">
+                    <span>🏆 Misiones Completadas (<span id="completed-sidequests-count">0</span>)</span>
+                    <span id="completed-chevron">▼</span>
+                </button>
+                <div id="completed-sidequest-list" class="card-list hidden" style="margin-top: 10px;"></div>
+            </div>
+        </div>
+
+        <!-- =========================================================
+             VISTA 3: TIENDA DE ORO
+             ========================================================= -->
+        <div id="view-shop" class="hidden">
+            <div class="section-banner shop-banner">
+                <div>
+                    <h3 style="font-size: 0.88rem; font-weight: 800; color: #fde047;">🪙 Taberna de Recompensas</h3>
+                    <p style="font-size: 0.72rem; color: var(--text-secondary); margin-top: 2px;">Canjea las monedas ganadas con tus hábitos y negocio por premios reales.</p>
+                </div>
+                <div style="text-align: right; flex-shrink: 0;">
+                    <span style="font-size: 0.62rem; text-transform: uppercase; font-weight: 800; color: var(--text-secondary); display: block;">Tu Bolsa</span>
+                    <span id="shop-gold-balance" style="font-size: 1.1rem; font-weight: 900; color: #fde047;">🪙 0</span>
+                </div>
+            </div>
+
+            <div id="rewards-list" class="card-list"></div>
+
+            <div id="empty-rewards" class="empty-state hidden">
+                <p style="font-size: 1.8rem; margin-bottom: 6px;">🎁</p>
+                <p style="font-size: 0.88rem; font-weight: 800;">Tienda vacía</p>
+                <p style="font-size: 0.75rem; color: var(--text-secondary); margin-top: 4px;">Añade tus propias recompensas personalizadas abajo.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- BARRA FLOTANTE INFERIOR -->
+    <div class="bottom-bar">
+        <div class="bottom-inner">
+            <button id="fab-quests" onclick="openQuestModal()" class="fab-btn fab-quests">
+                <span>＋</span> Nuevo Hábito
+            </button>
+            <button id="fab-sidequests" onclick="openSideQuestModal()" class="fab-btn fab-sidequests hidden">
+                <span>＋</span> Nueva Misión Secundaria
+            </button>
+            <button id="fab-shop" onclick="openRewardModal()" class="fab-btn fab-shop hidden">
+                <span>＋</span> Nueva Recompensa
+            </button>
+        </div>
+    </div>
+
+    <!-- =========================================================
+         MODALES
+         ========================================================= -->
+
+    <!-- MODAL CREAR / EDITAR HÁBITO -->
+    <div id="quest-modal" class="modal-backdrop hidden">
+        <div class="modal-box">
+            <div class="modal-header">
+                <h3 id="quest-modal-title" class="modal-title">Forjar Nuevo Hábito</h3>
+                <button onclick="closeQuestModal()" class="icon-btn">✕</button>
+            </div>
+
+            <form onsubmit="handleQuestSubmit(event)">
+                <input type="hidden" id="quest-edit-id">
+
+                <div class="form-group">
+                    <label class="form-label">Nombre del Hábito</label>
+                    <input type="text" id="quest-name" required placeholder="Ej. Revisar inventario y corte de caja" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadística / Categoría</label>
+                    <div class="radio-grid-2">
+                        <label class="radio-option">
+                            <input type="radio" name="quest-stat" value="Fuerza" checked>
+                            <span class="radio-card">💪 Fuerza <small>Ejercicio / Salud</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-stat" value="Intelecto">
+                            <span class="radio-card">🧠 Intelecto <small>Estudio / Lectura</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-stat" value="Disciplina">
+                            <span class="radio-card">🛡️ Disciplina <small>Orden / Constancia</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-stat" value="Energía">
+                            <span class="radio-card">⚡ Energía <small>Agua / Descanso</small></span>
+                        </label>
+                        <label class="radio-option negocio-opt">
+                            <input type="radio" name="quest-stat" value="Negocio">
+                            <span class="radio-card">💰 Negocio <small>Ventas, clientes, caja o inventario (¡+50% Monedas de Oro!)</small></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dificultad (Recompensa Base)</label>
+                    <div class="radio-grid-3">
+                        <label class="radio-option">
+                            <input type="radio" name="quest-difficulty" value="Fácil" checked>
+                            <span class="radio-card" style="text-align: center;">Fácil <small>+15 XP · +5 🪙</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-difficulty" value="Normal">
+                            <span class="radio-card" style="text-align: center;">Normal <small>+30 XP · +10 🪙</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-difficulty" value="Difícil">
+                            <span class="radio-card" style="text-align: center;">Difícil <small>+50 XP · +20 🪙</small></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Momento del Día</label>
+                    <div class="radio-grid-2">
+                        <label class="radio-option">
+                            <input type="radio" name="quest-time" value="Mañana" checked>
+                            <span class="radio-card" style="text-align: center;">☀️ Mañana</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-time" value="Tarde">
+                            <span class="radio-card" style="text-align: center;">🌤️ Tarde</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-time" value="Noche">
+                            <span class="radio-card" style="text-align: center;">🌙 Noche</span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="quest-time" value="Cualquier hora">
+                            <span class="radio-card" style="text-align: center;">🕒 Cualquier hora</span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Veces al día (Meta de repeticiones)</label>
+                    <input type="number" id="quest-target-count" min="1" max="50" value="1" required oninput="syncQuickTargetChips(this.value); syncSuggestedRewards();" class="form-input">
+                    <div class="quick-chips-row">
+                        <button type="button" onclick="selectTargetCount(1)" data-target-chip="1" class="chip-btn active">1x</button>
+                        <button type="button" onclick="selectTargetCount(2)" data-target-chip="2" class="chip-btn">2x</button>
+                        <button type="button" onclick="selectTargetCount(3)" data-target-chip="3" class="chip-btn">3x</button>
+                        <button type="button" onclick="selectTargetCount(4)" data-target-chip="4" class="chip-btn">4x</button>
+                        <button type="button" onclick="selectTargetCount(5)" data-target-chip="5" class="chip-btn">5x</button>
+                    </div>
+                </div>
+
+                <div class="radio-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">XP Total Meta</label>
+                        <input type="number" id="quest-custom-xp" min="5" max="1000" value="15" required class="form-input" style="color: #c4b5fd;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Oro Base Total 🪙</label>
+                        <input type="number" id="quest-custom-gold" min="1" max="500" value="5" required class="form-input" style="color: #fde047;">
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeQuestModal()" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar Hábito</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CREAR MISIÓN SECUNDARIA -->
+    <div id="sidequest-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="border-color: rgba(6, 182, 212, 0.4);">
+            <div class="modal-header">
+                <h3 class="modal-title" style="color: #67e8f9;">🛠️ Nueva Misión Secundaria</h3>
+                <button onclick="closeSideQuestModal()" class="icon-btn">✕</button>
+            </div>
+
+            <form onsubmit="handleSideQuestSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Título de la Misión</label>
+                    <input type="text" id="sidequest-name" required placeholder="Ej. Reparar silla o negociar con proveedor" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Notas opcionales</label>
+                    <input type="text" id="sidequest-desc" maxlength="100" placeholder="Detalles o pasos rápidos" class="form-input">
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Estadística / Categoría</label>
+                    <div class="radio-grid-2">
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-stat" value="Fuerza" checked>
+                            <span class="radio-card">💪 Fuerza <small>Reparación física</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-stat" value="Intelecto">
+                            <span class="radio-card">🧠 Intelecto <small>Técnico / Trámite</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-stat" value="Disciplina">
+                            <span class="radio-card">🛡️ Disciplina <small>Orden / Pendiente</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-stat" value="Energía">
+                            <span class="radio-card">⚡ Energía <small>Hogar / Bienestar</small></span>
+                        </label>
+                        <label class="radio-option negocio-opt">
+                            <input type="radio" name="sidequest-stat" value="Negocio">
+                            <span class="radio-card">💰 Negocio <small>Mejora o tarea del negocio (¡+50% Monedas de Oro!)</small></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Dificultad y Recompensa Base</label>
+                    <div class="radio-grid-3">
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-difficulty" value="Fácil">
+                            <span class="radio-card" style="text-align: center;">Fácil <small>+30 XP · +15 🪙</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-difficulty" value="Normal" checked>
+                            <span class="radio-card" style="text-align: center;">Normal <small>+60 XP · +30 🪙</small></span>
+                        </label>
+                        <label class="radio-option">
+                            <input type="radio" name="sidequest-difficulty" value="Difícil">
+                            <span class="radio-card" style="text-align: center;">Épica <small>+120 XP · +65 🪙</small></span>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeSideQuestModal()" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #06b6d4, #2563eb); color: #020617; font-weight: 900;">Aceptar Misión</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL CREAR RECOMPENSA EN TIENDA -->
+    <div id="reward-modal" class="modal-backdrop hidden">
+        <div class="modal-box" style="border-color: rgba(245, 158, 11, 0.4);">
+            <div class="modal-header">
+                <h3 class="modal-title" style="color: #fde047;">🪙 Nueva Recompensa</h3>
+                <button onclick="closeRewardModal()" class="icon-btn">✕</button>
+            </div>
+
+            <form onsubmit="handleRewardSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Nombre del Premio</label>
+                    <input type="text" id="reward-name" required placeholder="Ej. Comida favorita o tarde libre sin pendientes" class="form-input">
+                </div>
+
+                <div class="radio-grid-2">
+                    <div class="form-group">
+                        <label class="form-label">Precio en Oro 🪙</label>
+                        <input type="number" id="reward-cost" min="5" max="9999" value="40" required class="form-input" style="color: #fde047;">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Ícono</label>
+                        <select id="reward-icon" class="form-select">
+                            <option value="☕">☕ Café / Antojo</option>
+                            <option value="🍕">🍕 Comida Especial</option>
+                            <option value="🎬">🎬 Película / Serie</option>
+                            <option value="🎮">🎮 Videojuegos</option>
+                            <option value="🛍️">🛍️ Compra Personal</option>
+                            <option value="💼">💼 Inversión Negocio</option>
+                            <option value="🏖️">🏖️ Descanso Total</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" onclick="closeRewardModal()" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #eab308); color: #020617; font-weight: 900;">Crear Premio</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL PERFIL HÉROE Y RESPALDO JSON -->
+    <div id="name-modal" class="modal-backdrop hidden" style="align-items: center;">
+        <div class="modal-box" style="max-width: 360px;">
+            <div class="modal-header">
+                <h3 class="modal-title">Perfil del Héroe</h3>
+                <button onclick="closeNameModal()" class="icon-btn">✕</button>
+            </div>
+
+            <form onsubmit="handleNameSubmit(event)">
+                <div class="form-group">
+                    <label class="form-label">Nombre de tu Personaje</label>
+                    <input type="text" id="hero-name-input" maxlength="22" required class="form-input">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeNameModal()" class="btn-secondary">Cancelar</button>
+                    <button type="submit" class="btn-primary">Guardar</button>
+                </div>
+            </form>
+
+            <div style="margin-top: 18px; padding-top: 14px; border-top: 1px solid #1e293b;">
+                <p class="form-label">Respaldo Offline (JSON)</p>
+                <div class="radio-grid-2">
+                    <button type="button" onclick="exportBackup()" class="btn-secondary" style="color: #fde047; font-size: 0.74rem;">
+                        💾 Exportar Progreso
+                    </button>
+                    <label class="btn-secondary" style="color: #67e8f9; font-size: 0.74rem; text-align: center; cursor: pointer;">
+                        📂 Importar Progreso
+                        <input type="file" accept=".json" onchange="importBackup(event)" class="hidden">
+                    </label>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL REINICIAR DÍA -->
+    <div id="reset-modal" class="modal-backdrop hidden" style="align-items: center;">
+        <div class="modal-box" style="max-width: 360px; text-align: center;">
+            <div style="font-size: 2rem; margin-bottom: 8px;">🌅</div>
+            <h3 class="modal-title" style="margin-bottom: 6px;">¿Comenzar un Nuevo Día?</h3>
+            <p style="font-size: 0.76rem; color: var(--text-secondary); line-height: 1.45; margin-bottom: 16px;">
+                Tus hábitos diarios volverán a estar disponibles. Tu <strong style="color: #fde047;">Nivel, XP, Oro, Estadísticas y Racha</strong> se conservan intactos.
+            </p>
+            <div class="modal-actions">
+                <button onclick="closeResetModal()" class="btn-secondary">Cancelar</button>
+                <button onclick="confirmResetDay()" class="btn-primary" style="background: linear-gradient(135deg, #f59e0b, #eab308); color: #020617; font-weight: 900;">¡Listo para hoy!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL CELEBRACIÓN LEVEL UP -->
+    <div id="levelup-modal" class="modal-backdrop hidden" style="align-items: center;">
+        <div class="modal-box" style="max-width: 360px; text-align: center; border: 2px solid rgba(251, 191, 36, 0.75); background: linear-gradient(180deg, #1e1b4b, #0f172a);">
+            <p style="font-size: 0.7rem; font-weight: 900; letter-spacing: 0.2em; text-transform: uppercase; color: #fde047;">¡Subiste de Nivel!</p>
+            <h2 class="font-rpg" style="font-size: 1.85rem; font-weight: 900; color: #fff; margin: 4px 0 10px;">
+                NIVEL <span id="levelup-number" style="color: #fbbf24;">2</span>
+            </h2>
+
+            <div id="levelup-avatar" style="width: 96px; height: 96px; margin: 0 auto 12px; border-radius: 22px; background: #020617; border: 2px solid rgba(251, 191, 36, 0.65); display: flex; align-items: center; justify-content: center;"></div>
+
+            <div style="display: inline-block; padding: 4px 14px; border-radius: 999px; background: rgba(251, 191, 36, 0.18); border: 1px solid rgba(251, 191, 36, 0.5); color: #fde047; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; margin-bottom: 10px;">
+                Rango: <span id="levelup-rank">Aprendiz</span>
+            </div>
+
+            <p id="levelup-desc" style="font-size: 0.78rem; color: #cbd5e1; line-height: 1.45; margin-bottom: 16px;">
+                ¡Sigue así! Tu disciplina está forjando una leyenda.
+            </p>
+
+            <button onclick="closeLevelUpModal()" class="fab-btn fab-shop">
+                ¡Continuar Aventura! ⚔️
+            </button>
+        </div>
+    </div>
+
+    <!-- TOAST -->
+    <div id="toast" class="toast hidden">
+        <span id="toast-icon">✨</span>
+        <span id="toast-text">Mensaje</span>
+    </div>
+
+    <script>
+        /* =====================================================================
+           LÓGICA AUTOCONTENIDA DE HABITALEXX RPG
+           ===================================================================== */
+        const STORAGE_KEY = 'habitalexx_rpg_v1';
+        const LEGACY_STORAGE_KEY = 'habitquest_rpg_v2';
+
+        // Recompensas base de Hábitos Diarios
+        const DIFFICULTY_REWARDS = {
+            'Fácil':   { xp: 15, gold: 5,  statPts: 1 },
+            'Normal':  { xp: 30, gold: 10, statPts: 2 },
+            'Difícil': { xp: 50, gold: 20, statPts: 3 }
+        };
+
+        // Recompensas base de Misiones Secundarias
+        const SIDEQUEST_REWARDS = {
+            'Fácil':   { label: 'Fácil',  xp: 30,  gold: 15, statPts: 2 },
+            'Normal':  { label: 'Normal', xp: 60,  gold: 30, statPts: 3 },
+            'Difícil': { label: 'Épica',  xp: 120, gold: 65, statPts: 5 }
+        };
+
+        const STAT_META = {
+            'Fuerza':     { icon: '💪', tagClass: 'tag-fuerza' },
+            'Intelecto':  { icon: '🧠', tagClass: 'tag-intelecto' },
+            'Disciplina': { icon: '🛡️', tagClass: 'tag-disciplina' },
+            'Energía':    { icon: '⚡', tagClass: 'tag-energia' },
+            'Negocio':    { icon: '💰', tagClass: 'tag-negocio' }
+        };
+
+        // Calcula oro real aplicando +50% si la categoría es Negocio
+        function calculateGoldReward(baseGold, stat) {
+            if (stat === 'Negocio') {
+                return Math.ceil(baseGold * 1.5);
+            }
+            return baseGold;
+        }
+
+        // Progresión exacta de Rangos solicitada:
+        // Nvl 1-2: Novato | Nvl 3-4: Aprendiz | Nvl 5-7: Guerrero | Nvl 8-11: Maestro | Nvl 12+: Leyenda
+        function getHeroTier(level) {
+            if (level >= 12) {
+                return {
+                    rank: 'Leyenda',
+                    minLvl: 12,
+                    nextRank: null,
+                    nextLvl: null,
+                    aura: 'rgba(245, 158, 11, 0.88)',
+                    borderColor: '#fbbf24',
+                    desc: '¡Has alcanzado el rango supremo de Leyenda! Tu constancia y visión de negocio son imparables.',
+                    svg: `
+                        <svg viewBox="0 0 64 64" width="100%" height="100%">
+                            <defs>
+                                <linearGradient id="crownG" x1="0" y1="0" x2="1" y2="1">
+                                    <stop offset="0%" stop-color="#fef08a"/>
+                                    <stop offset="100%" stop-color="#f59e0b"/>
+                                </linearGradient>
+                            </defs>
+                            <!-- Alas de energía -->
+                            <path d="M13 34 L2 19 L16 25 L8 13 L22 23 Z" fill="#fbbf24" opacity="0.9"/>
+                            <path d="M51 34 L62 19 L48 25 L56 13 L42 23 Z" fill="#fbbf24" opacity="0.9"/>
+                            <!-- Corona celestial -->
+                            <path d="M20 17 L24 7 L32 13 L40 7 L44 17 Z" fill="url(#crownG)"/>
+                            <!-- Yelmo Legendario -->
+                            <path d="M20 19 H44 V36 C44 45 32 52 32 52 C32 52 20 45 20 36 Z" fill="#1e1b4b" stroke="url(#crownG)" stroke-width="2.5"/>
+                            <!-- Visor luminoso -->
+                            <path d="M24 28 H40 L37 33 H27 Z" fill="#38bdf8"/>
+                            <!-- Espada Legendaria -->
+                            <path d="M50 49 L56 14 L60 16 L54 51 Z" fill="#fef08a"/>
+                            <rect x="47" y="43" width="11" height="3" rx="1" fill="#f59e0b"/>
+                        </svg>`
+                };
+            } else if (level >= 8) {
+                return {
+                    rank: 'Maestro',
+                    minLvl: 8,
+                    nextRank: 'Leyenda',
+                    nextLvl: 12,
+                    aura: 'rgba(192, 132, 252, 0.82)',
+                    borderColor: '#e879f9',
+                    desc: 'Armadura dorada y aura arcana. Dominas tus hábitos y tu negocio como un verdadero Maestro.',
+                    svg: `
+                        <svg viewBox="0 0 64 64" width="100%" height="100%">
+                            <!-- Aura arcana -->
+                            <circle cx="32" cy="32" r="27" fill="none" stroke="#c084fc" stroke-width="1.6" stroke-dasharray="4 3"/>
+                            <!-- Armadura / Yelmo Dorado Rúnico -->
+                            <path d="M19 23 L32 10 L45 23 L43 46 L21 46 Z" fill="#311042" stroke="#fbbf24" stroke-width="2.2"/>
+                            <!-- Runas doradas -->
+                            <path d="M26 38 L32 33 L38 38" fill="none" stroke="#fbbf24" stroke-width="2"/>
+                            <!-- Ojos arcanos -->
+                            <circle cx="27" cy="27" r="2.3" fill="#38bdf8"/>
+                            <circle cx="37" cy="27" r="2.3" fill="#38bdf8"/>
+                            <!-- Báculo rúnico -->
+                            <line x1="52" y1="14" x2="52" y2="54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="52" cy="13" r="4.5" fill="#e879f9"/>
+                        </svg>`
+                };
+            } else if (level >= 5) {
+                return {
+                    rank: 'Guerrero',
+                    minLvl: 5,
+                    nextRank: 'Maestro',
+                    nextLvl: 8,
+                    aura: 'rgba(56, 189, 248, 0.72)',
+                    borderColor: '#38bdf8',
+                    desc: 'Equipado con armadura metálica, escudo y espada. ¡Ya eres un Guerrero disciplinado!',
+                    svg: `
+                        <svg viewBox="0 0 64 64" width="100%" height="100%">
+                            <!-- Escudo -->
+                            <path d="M11 22 H25 V38 C25 45 18 49 18 49 C18 49 11 45 11 38 Z" fill="#0369a1" stroke="#7dd3fc" stroke-width="2"/>
+                            <!-- Yelmo metálico -->
+                            <path d="M22 18 C22 12 42 12 42 18 V36 C42 44 32 49 32 49 C32 49 22 44 22 36 Z" fill="#334155" stroke="#94a3b8" stroke-width="2.2"/>
+                            <!-- Cresta -->
+                            <rect x="30" y="9" width="4" height="10" rx="1" fill="#f43f5e"/>
+                            <!-- Visor -->
+                            <rect x="25" y="26" width="14" height="4" fill="#0f172a"/>
+                            <rect x="27" y="27" width="4" height="2" fill="#38bdf8"/>
+                            <rect x="33" y="27" width="4" height="2" fill="#38bdf8"/>
+                            <!-- Espada de acero -->
+                            <path d="M50 46 L50 16 L53 13 L56 16 L56 46 Z" fill="#e2e8f0"/>
+                            <rect x="47" y="42" width="12" height="3" rx="1" fill="#f59e0b"/>
+                        </svg>`
+                };
+            } else if (level >= 3) {
+                return {
+                    rank: 'Aprendiz',
+                    minLvl: 3,
+                    nextRank: 'Guerrero',
+                    nextLvl: 5,
+                    aura: 'rgba(52, 211, 153, 0.65)',
+                    borderColor: '#34d399',
+                    desc: 'Con capa de explorador y espada corta, avanzas con paso firme como Aprendiz.',
+                    svg: `
+                        <svg viewBox="0 0 64 64" width="100%" height="100%">
+                            <!-- Capa de explorador -->
+                            <path d="M19 25 C19 14 45 14 45 25 L47 46 H17 Z" fill="#065f46" stroke="#34d399" stroke-width="2"/>
+                            <!-- Rostro -->
+                            <rect x="24" y="24" width="16" height="14" rx="5" fill="#fde68a"/>
+                            <circle cx="28" cy="30" r="1.8" fill="#0f172a"/>
+                            <circle cx="36" cy="30" r="1.8" fill="#0f172a"/>
+                            <!-- Espada corta -->
+                            <path d="M50 47 L50 24 L53 21 L56 24 L56 47 Z" fill="#cbd5e1"/>
+                            <rect x="48" y="42" width="10" height="2.8" rx="1" fill="#d97706"/>
+                        </svg>`
+                };
+            } else {
+                return {
+                    rank: 'Novato',
+                    minLvl: 1,
+                    nextRank: 'Aprendiz',
+                    nextLvl: 3,
+                    aura: 'rgba(139, 92, 246, 0.52)',
+                    borderColor: '#a78bfa',
+                    desc: 'Todo gran héroe y emprendedor comienza con pequeñas victorias diarias.',
+                    svg: `
+                        <svg viewBox="0 0 64 64" width="100%" height="100%">
+                            <!-- Túnica inicial -->
+                            <path d="M19 49 C19 38 45 38 45 49 Z" fill="#475569"/>
+                            <!-- Cabeza -->
+                            <circle cx="32" cy="27" r="11" fill="#fde68a"/>
+                            <!-- Bandana -->
+                            <path d="M21 23 Q32 19 43 23 L43 26 Q32 22 21 26 Z" fill="#8b5cf6"/>
+                            <!-- Ojos -->
+                            <circle cx="28.5" cy="29" r="1.8" fill="#0f172a"/>
+                            <circle cx="35.5" cy="29" r="1.8" fill="#0f172a"/>
+                            <!-- Daga de madera -->
+                            <rect x="49" y="26" width="4" height="22" rx="1.5" fill="#b45309"/>
+                            <rect x="46" y="40" width="10" height="3" rx="1" fill="#78350f"/>
+                        </svg>`
+                };
+            }
+        }
+
+        // Hábitos iniciales (incluyendo "Lavarse los dientes" 3 veces al día y hábito de Negocio 💰)
+        const DEFAULT_QUESTS = [
+            { id: 'q1', name: 'Lavarse los dientes', stat: 'Disciplina', difficulty: 'Normal', time: 'Cualquier hora', targetCount: 3, currentCount: 0, customXp: 30, customGold: 12, completed: false },
+            { id: 'q2', name: 'Revisar inventario y corte de caja del día', stat: 'Negocio', difficulty: 'Normal', time: 'Mañana', targetCount: 1, currentCount: 0, customXp: 30, customGold: 10, completed: false },
+            { id: 'q3', name: 'Beber agua en el día', stat: 'Energía', difficulty: 'Fácil', time: 'Tarde', targetCount: 2, currentCount: 0, customXp: 20, customGold: 8, completed: false },
+            { id: 'q4', name: 'Publicar promoción o dar seguimiento a clientes', stat: 'Negocio', difficulty: 'Normal', time: 'Tarde', targetCount: 1, currentCount: 0, customXp: 30, customGold: 10, completed: false },
+            { id: 'q5', name: 'Ordenar espacio de trabajo y planear mañana', stat: 'Disciplina', difficulty: 'Fácil', time: 'Noche', targetCount: 1, currentCount: 0, customXp: 15, customGold: 5, completed: false }
+        ];
+
+        const DEFAULT_SIDEQUESTS = [
+            { id: 'sq1', name: 'Reparar o ajustar algo pendiente en casa/taller', desc: 'Arreglar una bisagra, cable, herramienta o equipo', stat: 'Fuerza', difficulty: 'Normal', completed: false, completedAt: null },
+            { id: 'sq2', name: 'Actualizar lista de precios o mejorar presentación del negocio', desc: 'Revisar márgenes, fotos o empaques', stat: 'Negocio', difficulty: 'Normal', completed: false, completedAt: null },
+            { id: 'sq3', name: 'Limpiar y organizar cajones o zona de trabajo', desc: 'Dejar todo listo y despejado', stat: 'Disciplina', difficulty: 'Fácil', completed: false, completedAt: null }
+        ];
+
+        const DEFAULT_REWARDS = [
+            { id: 'r1', name: 'Café especial o bebida favorita', cost: 25, icon: '☕' },
+            { id: 'r2', name: 'Ver 1 episodio de serie sin culpa', cost: 40, icon: '🎬' },
+            { id: 'r3', name: '45 min de videojuegos o tiempo libre', cost: 60, icon: '🎮' }
+        ];
+
+        let gameState = {
+            heroName: 'Aventurero',
+            level: 1,
+            xp: 0,
+            gold: 20,
+            stats: {
+                Fuerza: 0,
+                Intelecto: 0,
+                Disciplina: 0,
+                Energía: 0,
+                Negocio: 0
+            },
+            streak: 0,
+            lastActiveDate: null,
+            lastOpenedDate: null,
+            quests: [],
+            sideQuests: [],
+            rewards: []
+        };
+
+        let currentFilter = 'Todas';
+        let currentMainView = 'quests';
+        let showCompletedSideQuests = false;
+
+        function getXpNeededForLevel(level) {
+            return 100 + Math.max(0, level - 1) * 50;
+        }
+
+        function getStatProgress(points) {
+            const safePts = Math.max(0, parseInt(points, 10) || 0);
+            const ptsPerLevel = 5;
+            const statLvl = 1 + Math.floor(safePts / ptsPerLevel);
+            const pct = Math.round(((safePts % ptsPerLevel) / ptsPerLevel) * 100);
+            return { statLvl, pct };
+        }
+
+        function getTodayStr() {
+            const d = new Date();
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function getYesterdayStr() {
+            const d = new Date();
+            d.setDate(d.getDate() - 1);
+            return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        }
+
+        function formatReadableDate() {
+            const formatted = new Date().toLocaleDateString('es-ES', { weekday: 'long', day: 'numeric', month: 'short' });
+            return formatted.charAt(0).toUpperCase() + formatted.slice(1);
+        }
+
+        // Normaliza un hábito para asegurar campos multi-repetición y recompensas
+        function normalizeQuest(q) {
+            const diff = DIFFICULTY_REWARDS[q.difficulty] ? q.difficulty : 'Fácil';
+            const baseDiff = DIFFICULTY_REWARDS[diff];
+            const targetCount = Math.max(1, parseInt(q.targetCount, 10) || 1);
+            const customXp = Math.max(1, parseInt(q.customXp, 10) || (targetCount > 1 ? baseDiff.xp * targetCount : baseDiff.xp));
+            const customGold = Math.max(1, parseInt(q.customGold, 10) || (targetCount > 1 ? baseDiff.gold * targetCount : baseDiff.gold));
+            const completed = Boolean(q.completed);
+            let currentCount = Math.max(0, parseInt(q.currentCount, 10) || 0);
+
+            if (completed && currentCount < targetCount) {
+                currentCount = targetCount;
+            } else if (!completed && currentCount >= targetCount) {
+                currentCount = 0;
+            }
+
+            return {
+                id: q.id || ('q_' + Math.random().toString(36).slice(2, 9)),
+                name: q.name || 'Hábito sin nombre',
+                stat: STAT_META[q.stat] ? q.stat : 'Disciplina',
+                difficulty: diff,
+                time: q.time || 'Mañana',
+                targetCount,
+                currentCount,
+                customXp,
+                customGold,
+                completed
+            };
+        }
+
+        // Calcula recompensas totales y parciales por repetición para un hábito
+        function getQuestRewardBreakdown(quest) {
+            const diffBase = DIFFICULTY_REWARDS[quest.difficulty] || DIFFICULTY_REWARDS['Fácil'];
+            const target = Math.max(1, quest.targetCount || 1);
+            const totalXp = Math.max(1, parseInt(quest.customXp, 10) || diffBase.xp);
+            const totalBaseGold = Math.max(1, parseInt(quest.customGold, 10) || diffBase.gold);
+            const totalFinalGold = calculateGoldReward(totalBaseGold, quest.stat);
+            const totalStatPts = Math.max(1, diffBase.statPts * (target > 1 ? Math.min(2, Math.ceil(target / 2)) : 1));
+
+            if (target === 1) {
+                return {
+                    target,
+                    totalXp,
+                    totalFinalGold,
+                    totalStatPts,
+                    stepXp: totalXp,
+                    stepGold: totalFinalGold,
+                    stepStatPts: totalStatPts,
+                    finishBonusXp: 0,
+                    finishBonusGold: 0,
+                    finishBonusStatPts: 0
+                };
+            }
+
+            const stepXp = Math.max(1, Math.floor(totalXp / target));
+            const stepGold = Math.max(1, Math.floor(totalFinalGold / target));
+            const stepStatPts = 0;
+
+            const finishBonusXp = Math.max(0, totalXp - (stepXp * target));
+            const finishBonusGold = Math.max(0, totalFinalGold - (stepGold * target));
+            const finishBonusStatPts = totalStatPts;
+
+            return {
+                target,
+                totalXp,
+                totalFinalGold,
+                totalStatPts,
+                stepXp,
+                stepGold,
+                stepStatPts,
+                finishBonusXp,
+                finishBonusGold,
+                finishBonusStatPts
+            };
+        }
+
+        // Cargar y guardar partida
+        function loadGame() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY);
+                const today = getTodayStr();
+                const yesterday = getYesterdayStr();
+
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    gameState = {
+                        ...gameState,
+                        ...parsed,
+                        stats: {
+                            Fuerza: 0,
+                            Intelecto: 0,
+                            Disciplina: 0,
+                            Energía: 0,
+                            Negocio: 0,
+                            ...(parsed.stats || {})
+                        },
+                        quests: Array.isArray(parsed.quests)
+                            ? parsed.quests.map(normalizeQuest)
+                            : DEFAULT_QUESTS.map(normalizeQuest),
+                        sideQuests: Array.isArray(parsed.sideQuests) ? parsed.sideQuests : [...DEFAULT_SIDEQUESTS],
+                        rewards: Array.isArray(parsed.rewards) ? parsed.rewards : [...DEFAULT_REWARDS]
+                    };
+
+                    if (gameState.lastOpenedDate && gameState.lastOpenedDate !== today) {
+                        if (gameState.lastActiveDate !== yesterday && gameState.lastActiveDate !== today) {
+                            gameState.streak = 0;
+                        }
+                        gameState.quests.forEach(q => {
+                            q.completed = false;
+                            q.currentCount = 0;
+                        });
+                        gameState.lastOpenedDate = today;
+                        saveGame();
+                    }
+                } else {
+                    gameState.quests = DEFAULT_QUESTS.map(normalizeQuest);
+                    gameState.sideQuests = [...DEFAULT_SIDEQUESTS];
+                    gameState.rewards = [...DEFAULT_REWARDS];
+                    gameState.lastOpenedDate = today;
+                    saveGame();
+                }
+            } catch (e) {
+                gameState.quests = DEFAULT_QUESTS.map(normalizeQuest);
+                gameState.sideQuests = [...DEFAULT_SIDEQUESTS];
+                gameState.rewards = [...DEFAULT_REWARDS];
+            }
+        }
+
+        function saveGame() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(gameState));
+            } catch (e) {
+                console.error('Error guardando en localStorage', e);
+            }
+        }
+
+        /* =====================================================================
+           EFECTOS DE SONIDO NATIVOS CON WEB AUDIO API (100% OFFLINE)
+           ===================================================================== */
+        let audioCtx = null;
+        function playSound(type) {
+            try {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (!AudioContextClass) return;
+                if (!audioCtx) audioCtx = new AudioContextClass();
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+
+                const now = audioCtx.currentTime;
+                const playTone = (freq, startOffset, duration, wave = 'triangle', vol = 0.12) => {
+                    const osc = audioCtx.createOscillator();
+                    const gain = audioCtx.createGain();
+                    osc.type = wave;
+                    osc.frequency.setValueAtTime(freq, now + startOffset);
+                    gain.gain.setValueAtTime(vol, now + startOffset);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + startOffset + duration);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now + startOffset);
+                    osc.stop(now + startOffset + duration);
+                };
+
+                if (type === 'quest') {
+                    playTone(587.33, 0, 0.14);      // D5
+                    playTone(880.00, 0.09, 0.24);   // A5
+                } else if (type === 'negocio') {
+                    // Sonido doble de moneda dorada
+                    playTone(987.77, 0, 0.12, 'sine', 0.14);     // B5
+                    playTone(1318.51, 0.08, 0.28, 'sine', 0.15); // E6
+                } else if (type === 'sidequest') {
+                    playTone(523.25, 0, 0.12);
+                    playTone(659.25, 0.08, 0.12);
+                    playTone(783.99, 0.16, 0.12);
+                    playTone(1046.50, 0.24, 0.32);
+                } else if (type === 'levelup') {
+                    playTone(523.25, 0, 0.14);
+                    playTone(659.25, 0.11, 0.14);
+                    playTone(783.99, 0.22, 0.14);
+                    playTone(1046.50, 0.34, 0.45);
+                } else if (type === 'buy') {
+                    playTone(880.00, 0, 0.12, 'sine');
+                    playTone(1174.66, 0.09, 0.24, 'sine');
+                }
+            } catch (e) {
+                // Ignorar si el dispositivo bloquea audio
+            }
+        }
+
+        // Animaciones visuales
+        function spawnFloatingText(x, y, text, color = '#fde047') {
+            const el = document.createElement('div');
+            el.className = 'floating-reward';
+            el.style.left = `${Math.min(window.innerWidth - 70, Math.max(70, x))}px`;
+            el.style.top = `${y}px`;
+            el.style.color = color;
+            el.textContent = text;
+            document.body.appendChild(el);
+            setTimeout(() => el.remove(), 1450);
+        }
+
+        function animateGoldHUD() {
+            const pill = document.getElementById('gold-pill');
+            pill.classList.add('gold-pop');
+            setTimeout(() => pill.classList.remove('gold-pop'), 260);
+        }
+
+        function triggerConfetti() {
+            const colors = ['#fbbf24', '#a855f7', '#34d399', '#38bdf8', '#f43f5e'];
+            for (let i = 0; i < 48; i++) {
+                const piece = document.createElement('div');
+                piece.className = 'confetti-piece';
+                piece.style.left = `${Math.random() * 100}vw`;
+                piece.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                piece.style.animationDuration = `${1.8 + Math.random() * 1.6}s`;
+                piece.style.animationDelay = `${Math.random() * 0.35}s`;
+                document.body.appendChild(piece);
+                setTimeout(() => piece.remove(), 3800);
+            }
+        }
+
+        /* =====================================================================
+           RENDERIZADO DE TARJETA DEL HÉROE Y PROGRESO DE RANGOS
+           ===================================================================== */
+        function renderHero() {
+            const tier = getHeroTier(gameState.level);
+            const xpNeeded = getXpNeededForLevel(gameState.level);
+            const xpPct = Math.min(100, Math.round((gameState.xp / xpNeeded) * 100));
+
+            document.getElementById('hero-name').textContent = gameState.heroName;
+            document.getElementById('hero-level').textContent = gameState.level;
+            document.getElementById('hero-rank').textContent = tier.rank;
+            document.getElementById('xp-text').textContent = `${gameState.xp} / ${xpNeeded} XP`;
+            document.getElementById('xp-bar').style.width = `${xpPct}%`;
+
+            // Avatar y borde según rango
+            const frame = document.getElementById('avatar-frame');
+            frame.style.setProperty('--aura-color', tier.aura);
+            frame.style.borderColor = tier.borderColor;
+            document.getElementById('avatar-svg-container').innerHTML = tier.svg;
+
+            // Barra de avance al siguiente rango
+            const nextLabel = document.getElementById('next-rank-label');
+            const nextPctEl = document.getElementById('next-rank-pct');
+            const nextBar = document.getElementById('next-rank-bar');
+
+            if (tier.nextRank) {
+                const spanLevels = tier.nextLvl - tier.minLvl;
+                const currentInTier = (gameState.level - tier.minLvl) + (gameState.xp / xpNeeded);
+                const rankPct = Math.min(99, Math.max(0, Math.round((currentInTier / spanLevels) * 100)));
+                nextLabel.textContent = `Siguiente rango: ${tier.nextRank} (Nvl ${tier.nextLvl})`;
+                nextPctEl.textContent = `${rankPct}%`;
+                nextBar.style.width = `${rankPct}%`;
+            } else {
+                nextLabel.textContent = '¡Rango Máximo Alcanzado: Leyenda!';
+                nextPctEl.textContent = 'MAX';
+                nextBar.style.width = '100%';
+            }
+
+            // 5 Estadísticas con nivel y barra
+            const statMap = [
+                { key: 'Fuerza',     lvlId: 'stat-fuerza',     barId: 'bar-fuerza' },
+                { key: 'Intelecto',  lvlId: 'stat-intelecto',  barId: 'bar-intelecto' },
+                { key: 'Disciplina', lvlId: 'stat-disciplina', barId: 'bar-disciplina' },
+                { key: 'Energía',    lvlId: 'stat-energia',    barId: 'bar-energia' },
+                { key: 'Negocio',    lvlId: 'stat-negocio',    barId: 'bar-negocio' }
+            ];
+
+            statMap.forEach(item => {
+                const prog = getStatProgress(gameState.stats[item.key]);
+                document.getElementById(item.lvlId).textContent = `Nvl ${prog.statLvl}`;
+                document.getElementById(item.barId).style.width = `${prog.pct}%`;
+            });
+
+            // Oro y Racha
+            document.getElementById('gold-count').textContent = gameState.gold;
+            document.getElementById('shop-gold-balance').textContent = `🪙 ${gameState.gold}`;
+            document.getElementById('streak-count').textContent = gameState.streak;
+        }
+
+        /* =====================================================================
+           HÁBITOS DIARIOS
+           ===================================================================== */
+        function setFilter(filter) {
+            currentFilter = filter;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.filter === filter);
+            });
+            renderQuests();
+        }
+
+        function renderQuests() {
+            const listEl = document.getElementById('quest-list');
+            const emptyEl = document.getElementById('empty-quests');
+
+            const total = gameState.quests.length;
+            const completed = gameState.quests.filter(q => q.completed).length;
+            const pct = total === 0 ? 0 : Math.round((completed / total) * 100);
+            document.getElementById('quests-progress-text').textContent = `Hábitos hoy: ${completed}/${total}`;
+            document.getElementById('quests-progress-pct').textContent = `${pct}% completado`;
+
+            const filtered = currentFilter === 'Todas'
+                ? gameState.quests
+                : gameState.quests.filter(q => q.time === currentFilter);
+
+            listEl.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            filtered.forEach(quest => {
+                const breakdown = getQuestRewardBreakdown(quest);
+                const isNegocio = quest.stat === 'Negocio';
+                const statInfo = STAT_META[quest.stat] || STAT_META['Disciplina'];
+                const isMulti = breakdown.target > 1;
+                const repPct = Math.min(100, Math.round((quest.currentCount / breakdown.target) * 100));
+
+                const card = document.createElement('div');
+                card.className = `quest-card ${isNegocio ? 'is-negocio' : ''} ${quest.completed ? 'completed' : ''}`;
+
+                const multiProgressHtml = isMulti ? `
+                    <div class="rep-progress-wrap">
+                        <div class="rep-bar-track">
+                            <div class="rep-bar-fill" style="width: ${repPct}%;"></div>
+                        </div>
+                        <span class="rep-counter-label">${quest.currentCount}/${breakdown.target} ${quest.completed ? '✓' : ''}</span>
+                    </div>
+                ` : '';
+
+                const plusBtnHtml = isMulti ? `
+                    <button type="button" onclick="incrementQuestStep('${quest.id}', event)" class="btn-step-plus" title="Registrar 1 repetición">
+                        +1
+                    </button>
+                ` : '';
+
+                card.innerHTML = `
+                    <div onclick="toggleQuest('${quest.id}', event)" class="quest-click-area">
+                        <div class="check-box">
+                            ${quest.completed ? '<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="3.2" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"></path></svg>' : ''}
+                        </div>
+                        <div class="quest-info">
+                            <p class="quest-title">${escapeHtml(quest.name)}</p>
+                            ${multiProgressHtml}
+                            <div class="tags-row">
+                                <span class="tag ${statInfo.tagClass}">${statInfo.icon} ${quest.stat}</span>
+                                ${isNegocio ? '<span class="tag tag-bonus-gold">+50% Oro</span>' : ''}
+                                ${isMulti ? `<span class="tag tag-reward">Meta ${quest.currentCount}/${breakdown.target}</span>` : ''}
+                                <span class="tag tag-reward">+${breakdown.totalXp} XP · +${breakdown.totalFinalGold} 🪙</span>
+                                <span class="tag-time">${quest.time}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        ${plusBtnHtml}
+                        <button onclick="openEditQuestModal('${quest.id}')" class="action-icon-btn" aria-label="Editar hábito" title="Editar">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+                                <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+                            </svg>
+                        </button>
+                        <button onclick="deleteQuest('${quest.id}')" class="action-icon-btn del" aria-label="Eliminar hábito" title="Eliminar">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function registerDailyStreak() {
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+            if (gameState.lastActiveDate !== today) {
+                gameState.streak = (gameState.lastActiveDate === yesterday) ? gameState.streak + 1 : 1;
+                gameState.lastActiveDate = today;
+            }
+        }
+
+        // Registra +1 repetición en un hábito multi-veces
+        function incrementQuestStep(id, event) {
+            if (event) event.stopPropagation();
+            const quest = gameState.quests.find(q => q.id === id);
+            if (!quest || quest.completed) return;
+
+            const breakdown = getQuestRewardBreakdown(quest);
+            const rect = event && event.currentTarget
+                ? event.currentTarget.getBoundingClientRect()
+                : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0 };
+            const posX = rect.left + (rect.width / 2);
+            const posY = rect.top;
+
+            quest.currentCount = Math.min(breakdown.target, (quest.currentCount || 0) + 1);
+            const reachedGoal = quest.currentCount >= breakdown.target;
+
+            let gainedXp = breakdown.stepXp;
+            let gainedGold = breakdown.stepGold;
+            let gainedStatPts = breakdown.stepStatPts;
+
+            if (reachedGoal) {
+                quest.completed = true;
+                gainedXp += breakdown.finishBonusXp;
+                gainedGold += breakdown.finishBonusGold;
+                gainedStatPts += breakdown.finishBonusStatPts;
+            }
+
+            gameState.xp += gainedXp;
+            gameState.gold += gainedGold;
+            if (gainedStatPts > 0) {
+                gameState.stats[quest.stat] = (gameState.stats[quest.stat] || 0) + gainedStatPts;
+            }
+
+            registerDailyStreak();
+
+            const bonusTag = quest.stat === 'Negocio' ? ' (+50% Oro!)' : '';
+            spawnFloatingText(posX, posY - 8, `+${gainedXp} XP  +${gainedGold} 🪙${bonusTag}`, '#fde047');
+
+            if (reachedGoal) {
+                setTimeout(() => {
+                    spawnFloatingText(posX, posY - 30, `¡${quest.currentCount}/${breakdown.target} Completado! +${breakdown.totalStatPts} ${quest.stat}`, '#34d399');
+                }, 170);
+                showToast('🏆', `¡${quest.name} completado (${quest.currentCount}/${breakdown.target})!`);
+            } else {
+                showToast('✓', `${quest.name}: ${quest.currentCount}/${breakdown.target}`);
+            }
+
+            animateGoldHUD();
+            playSound(reachedGoal ? 'sidequest' : (quest.stat === 'Negocio' ? 'negocio' : 'quest'));
+            checkLevelUp();
+            saveGame();
+            renderHero();
+            renderQuests();
+        }
+
+        // Alterna completado directo al pulsar la tarjeta/casilla
+        function toggleQuest(id, event) {
+            const quest = gameState.quests.find(q => q.id === id);
+            if (!quest) return;
+
+            const breakdown = getQuestRewardBreakdown(quest);
+            const rect = event ? event.currentTarget.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0 };
+            const posX = rect.left + (rect.width / 2);
+            const posY = rect.top;
+
+            if (!quest.completed) {
+                const remainingSteps = Math.max(0, breakdown.target - (quest.currentCount || 0));
+                const hadAnyProgress = (quest.currentCount || 0) > 0;
+
+                const gainedXp = hadAnyProgress
+                    ? (remainingSteps * breakdown.stepXp) + breakdown.finishBonusXp
+                    : breakdown.totalXp;
+                const gainedGold = hadAnyProgress
+                    ? (remainingSteps * breakdown.stepGold) + breakdown.finishBonusGold
+                    : breakdown.totalFinalGold;
+                const gainedStatPts = hadAnyProgress
+                    ? (remainingSteps * breakdown.stepStatPts) + breakdown.finishBonusStatPts
+                    : breakdown.totalStatPts;
+
+                quest.currentCount = breakdown.target;
+                quest.completed = true;
+
+                gameState.xp += gainedXp;
+                gameState.gold += gainedGold;
+                gameState.stats[quest.stat] = (gameState.stats[quest.stat] || 0) + gainedStatPts;
+
+                registerDailyStreak();
+
+                const bonusTag = quest.stat === 'Negocio' ? ' (+50% Oro!)' : '';
+                spawnFloatingText(posX, posY - 8, `+${gainedXp} XP  +${gainedGold} 🪙${bonusTag}`, '#fde047');
+                setTimeout(() => {
+                    spawnFloatingText(posX, posY - 28, `+${gainedStatPts} ${quest.stat}`, quest.stat === 'Negocio' ? '#6ee7b7' : '#d8b4fe');
+                }, 170);
+
+                animateGoldHUD();
+                playSound(quest.stat === 'Negocio' ? 'negocio' : 'quest');
+                checkLevelUp();
+            } else {
+                // Desmarcar reinicia contador a 0/target y revierte recompensas totales del hábito
+                quest.completed = false;
+                quest.currentCount = 0;
+                gameState.gold = Math.max(0, gameState.gold - breakdown.totalFinalGold);
+                gameState.stats[quest.stat] = Math.max(0, (gameState.stats[quest.stat] || 0) - breakdown.totalStatPts);
+                gameState.xp = Math.max(0, gameState.xp - breakdown.totalXp);
+            }
+
+            saveGame();
+            renderHero();
+            renderQuests();
+        }
+
+        function deleteQuest(id) {
+            gameState.quests = gameState.quests.filter(q => q.id !== id);
+            saveGame();
+            renderQuests();
+            showToast('🗑️', 'Hábito eliminado');
+        }
+
+        function checkLevelUp() {
+            let leveledUp = false;
+            let xpNeeded = getXpNeededForLevel(gameState.level);
+
+            while (gameState.xp >= xpNeeded) {
+                gameState.xp -= xpNeeded;
+                gameState.level += 1;
+                xpNeeded = getXpNeededForLevel(gameState.level);
+                leveledUp = true;
+            }
+
+            if (leveledUp) {
+                const tier = getHeroTier(gameState.level);
+                document.getElementById('levelup-number').textContent = gameState.level;
+                document.getElementById('levelup-rank').textContent = tier.rank;
+                document.getElementById('levelup-desc').textContent = tier.desc;
+                document.getElementById('levelup-avatar').innerHTML = tier.svg;
+
+                document.getElementById('levelup-modal').classList.remove('hidden');
+                playSound('levelup');
+                triggerConfetti();
+            }
+        }
+
+        function closeLevelUpModal() {
+            document.getElementById('levelup-modal').classList.add('hidden');
+        }
+
+        /* =====================================================================
+           MISIONES SECUNDARIAS
+           ===================================================================== */
+        function renderSideQuests() {
+            const listEl = document.getElementById('sidequest-list');
+            const emptyEl = document.getElementById('empty-sidequests');
+            const completedSection = document.getElementById('completed-sidequests-section');
+            const completedListEl = document.getElementById('completed-sidequest-list');
+
+            const activeList = gameState.sideQuests.filter(sq => !sq.completed);
+            const completedList = gameState.sideQuests.filter(sq => sq.completed);
+
+            document.getElementById('sidequests-active-count').textContent = activeList.length;
+            const badge = document.getElementById('sidequests-badge');
+            if (activeList.length > 0) {
+                badge.textContent = activeList.length;
+                badge.classList.remove('hidden');
+            } else {
+                badge.classList.add('hidden');
+            }
+
+            listEl.innerHTML = '';
+
+            if (activeList.length === 0) {
+                emptyEl.classList.remove('hidden');
+            } else {
+                emptyEl.classList.add('hidden');
+                activeList.forEach(sq => {
+                    const base = SIDEQUEST_REWARDS[sq.difficulty] || SIDEQUEST_REWARDS['Normal'];
+                    const finalGold = calculateGoldReward(base.gold, sq.stat);
+                    const isNegocio = sq.stat === 'Negocio';
+                    const statInfo = STAT_META[sq.stat] || STAT_META['Fuerza'];
+
+                    const card = document.createElement('div');
+                    card.className = `sidequest-card ${isNegocio ? 'is-negocio' : ''}`;
+
+                    card.innerHTML = `
+                        <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 10px;">
+                            <div style="min-width: 0; flex: 1;">
+                                <div class="tags-row" style="margin-top: 0; margin-bottom: 6px;">
+                                    <span class="tag tag-reward">${base.label}</span>
+                                    <span class="tag ${statInfo.tagClass}">${statInfo.icon} ${sq.stat}</span>
+                                    ${isNegocio ? '<span class="tag tag-bonus-gold">+50% Oro</span>' : ''}
+                                </div>
+                                <h4 style="font-size: 0.9rem; font-weight: 800; color: #fff; line-height: 1.3;">${escapeHtml(sq.name)}</h4>
+                                ${sq.desc ? `<p style="font-size: 0.74rem; color: var(--text-secondary); margin-top: 4px;">${escapeHtml(sq.desc)}</p>` : ''}
+                            </div>
+                            <button onclick="deleteSideQuest('${sq.id}')" class="action-icon-btn del" aria-label="Eliminar misión">
+                                <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                                </svg>
+                            </button>
+                        </div>
+                        <div class="sidequest-footer">
+                            <span style="font-size: 0.76rem; font-weight: 800; color: #fde047;">
+                                Botín: +${base.xp} XP · +${finalGold} 🪙
+                            </span>
+                            <button onclick="completeSideQuest('${sq.id}', event)" class="btn-complete-sq">
+                                ¡Completar! ✓
+                            </button>
+                        </div>
+                    `;
+                    listEl.appendChild(card);
+                });
+            }
+
+            if (completedList.length === 0) {
+                completedSection.classList.add('hidden');
+            } else {
+                completedSection.classList.remove('hidden');
+                document.getElementById('completed-sidequests-count').textContent = completedList.length;
+                completedListEl.innerHTML = '';
+
+                completedList.forEach(sq => {
+                    const base = SIDEQUEST_REWARDS[sq.difficulty] || SIDEQUEST_REWARDS['Normal'];
+                    const finalGold = calculateGoldReward(base.gold, sq.stat);
+                    const item = document.createElement('div');
+                    item.className = 'quest-card completed';
+                    item.style.padding = '11px 14px';
+                    item.innerHTML = `
+                        <div style="min-width: 0; flex: 1;">
+                            <p class="quest-title" style="font-size: 0.8rem;">${escapeHtml(sq.name)}</p>
+                            <span style="font-size: 0.66rem; font-weight: 700; color: #34d399;">✓ Cobrado: +${base.xp} XP · +${finalGold} 🪙</span>
+                        </div>
+                        <div class="card-actions">
+                            <button onclick="repeatSideQuest('${sq.id}')" class="icon-btn" style="font-size: 0.68rem; font-weight: 800; color: #67e8f9; padding: 6px 9px;">↻ Repetir</button>
+                            <button onclick="deleteSideQuest('${sq.id}')" class="action-icon-btn del">✕</button>
+                        </div>
+                    `;
+                    completedListEl.appendChild(item);
+                });
+            }
+        }
+
+        function completeSideQuest(id, event) {
+            const sq = gameState.sideQuests.find(item => item.id === id);
+            if (!sq || sq.completed) return;
+
+            const base = SIDEQUEST_REWARDS[sq.difficulty] || SIDEQUEST_REWARDS['Normal'];
+            const finalGold = calculateGoldReward(base.gold, sq.stat);
+            const rect = event ? event.currentTarget.getBoundingClientRect() : { left: window.innerWidth / 2, top: window.innerHeight / 2, width: 0 };
+            const posX = rect.left + (rect.width / 2);
+            const posY = rect.top;
+
+            sq.completed = true;
+            sq.completedAt = getTodayStr();
+
+            gameState.xp += base.xp;
+            gameState.gold += finalGold;
+            gameState.stats[sq.stat] = (gameState.stats[sq.stat] || 0) + base.statPts;
+
+            const today = getTodayStr();
+            const yesterday = getYesterdayStr();
+            if (gameState.lastActiveDate !== today) {
+                gameState.streak = (gameState.lastActiveDate === yesterday) ? gameState.streak + 1 : 1;
+                gameState.lastActiveDate = today;
+            }
+
+            const bonusTag = sq.stat === 'Negocio' ? ' (+50% Oro!)' : '';
+            spawnFloatingText(posX, posY - 10, `+${base.xp} XP  +${finalGold} 🪙${bonusTag}`, '#fde047');
+            setTimeout(() => {
+                spawnFloatingText(posX, posY - 30, `+${base.statPts} ${sq.stat}`, '#67e8f9');
+            }, 170);
+
+            animateGoldHUD();
+            playSound(sq.stat === 'Negocio' ? 'negocio' : 'sidequest');
+            checkLevelUp();
+            saveGame();
+            renderHero();
+            renderSideQuests();
+            showToast('🛠️', `¡Misión cumplida! +${finalGold} monedas de oro`);
+        }
+
+        function repeatSideQuest(id) {
+            const sq = gameState.sideQuests.find(item => item.id === id);
+            if (!sq) return;
+            sq.completed = false;
+            sq.completedAt = null;
+            saveGame();
+            renderSideQuests();
+            showToast('↻', 'Misión reactivada');
+        }
+
+        function deleteSideQuest(id) {
+            gameState.sideQuests = gameState.sideQuests.filter(item => item.id !== id);
+            saveGame();
+            renderSideQuests();
+            showToast('🗑️', 'Misión secundaria eliminada');
+        }
+
+        function toggleCompletedSideQuests() {
+            showCompletedSideQuests = !showCompletedSideQuests;
+            document.getElementById('completed-sidequest-list').classList.toggle('hidden', !showCompletedSideQuests);
+            document.getElementById('completed-chevron').textContent = showCompletedSideQuests ? '▲' : '▼';
+        }
+
+        /* =====================================================================
+           TIENDA DE ORO
+           ===================================================================== */
+        function renderRewards() {
+            const listEl = document.getElementById('rewards-list');
+            const emptyEl = document.getElementById('empty-rewards');
+
+            listEl.innerHTML = '';
+            if (gameState.rewards.length === 0) {
+                emptyEl.classList.remove('hidden');
+                return;
+            }
+            emptyEl.classList.add('hidden');
+
+            gameState.rewards.forEach(reward => {
+                const canAfford = gameState.gold >= reward.cost;
+                const card = document.createElement('div');
+                card.className = 'reward-card';
+
+                card.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1;">
+                        <div class="reward-icon-box">${reward.icon}</div>
+                        <div style="min-width: 0;">
+                            <p style="font-size: 0.86rem; font-weight: 700; color: #f8fafc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">${escapeHtml(reward.name)}</p>
+                            <span style="font-size: 0.74rem; font-weight: 800; color: #fbbf24;">Precio: ${reward.cost} 🪙</span>
+                        </div>
+                    </div>
+                    <div class="card-actions">
+                        <button onclick="redeemReward('${reward.id}')" class="btn-buy ${canAfford ? 'can-afford' : 'cant-afford'}">Canjear</button>
+                        <button onclick="deleteReward('${reward.id}')" class="action-icon-btn del" aria-label="Eliminar recompensa">
+                            <svg width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                        </button>
+                    </div>
+                `;
+                listEl.appendChild(card);
+            });
+        }
+
+        function redeemReward(id) {
+            const reward = gameState.rewards.find(r => r.id === id);
+            if (!reward) return;
+
+            if (gameState.gold < reward.cost) {
+                showToast('🪙', `Te faltan ${reward.cost - gameState.gold} monedas de oro`);
+                return;
+            }
+
+            gameState.gold -= reward.cost;
+            saveGame();
+            renderHero();
+            renderRewards();
+            playSound('buy');
+            showToast(reward.icon, `¡Canjeaste: ${reward.name}!`);
+        }
+
+        function deleteReward(id) {
+            gameState.rewards = gameState.rewards.filter(r => r.id !== id);
+            saveGame();
+            renderRewards();
+            showToast('🗑️', 'Recompensa eliminada');
+        }
+
+        /* =====================================================================
+           NAVEGACIÓN DE PESTAÑAS
+           ===================================================================== */
+        function switchMainView(view) {
+            currentMainView = view;
+
+            document.getElementById('view-quests').classList.toggle('hidden', view !== 'quests');
+            document.getElementById('view-sidequests').classList.toggle('hidden', view !== 'sidequests');
+            document.getElementById('view-shop').classList.toggle('hidden', view !== 'shop');
+
+            document.getElementById('fab-quests').classList.toggle('hidden', view !== 'quests');
+            document.getElementById('fab-sidequests').classList.toggle('hidden', view !== 'sidequests');
+            document.getElementById('fab-shop').classList.toggle('hidden', view !== 'shop');
+
+            const tQuests = document.getElementById('tab-quests');
+            const tSide = document.getElementById('tab-sidequests');
+            const tShop = document.getElementById('tab-shop');
+
+            tQuests.className = 'tab-btn' + (view === 'quests' ? ' active-quests' : '');
+            tSide.className = 'tab-btn' + (view === 'sidequests' ? ' active-sidequests' : '');
+            tShop.className = 'tab-btn' + (view === 'shop' ? ' active-shop' : '');
+
+            if (view === 'quests') renderQuests();
+            if (view === 'sidequests') renderSideQuests();
+            if (view === 'shop') renderRewards();
+        }
+
+        /* =====================================================================
+           GESTIÓN DE MODALES Y FORMULARIOS
+           ===================================================================== */
+        function selectTargetCount(val) {
+            const num = Math.max(1, parseInt(val, 10) || 1);
+            document.getElementById('quest-target-count').value = num;
+            syncQuickTargetChips(num);
+            syncSuggestedRewards();
+        }
+
+        function syncQuickTargetChips(val) {
+            const num = parseInt(val, 10) || 1;
+            document.querySelectorAll('[data-target-chip]').forEach(btn => {
+                btn.classList.toggle('active', parseInt(btn.dataset.targetChip, 10) === num);
+            });
+        }
+
+        function getSelectedDifficulty() {
+            let diff = 'Fácil';
+            document.getElementsByName('quest-difficulty').forEach(r => { if (r.checked) diff = r.value; });
+            return diff;
+        }
+
+        function syncSuggestedRewards() {
+            const diff = getSelectedDifficulty();
+            const base = DIFFICULTY_REWARDS[diff] || DIFFICULTY_REWARDS['Fácil'];
+            const target = Math.max(1, parseInt(document.getElementById('quest-target-count').value, 10) || 1);
+            const mult = target > 1 ? target : 1;
+            document.getElementById('quest-custom-xp').value = base.xp * mult;
+            document.getElementById('quest-custom-gold').value = base.gold * mult;
+        }
+
+        function bindQuestDifficultyListeners() {
+            document.getElementsByName('quest-difficulty').forEach(radio => {
+                radio.addEventListener('change', syncSuggestedRewards);
+            });
+        }
+
+        function openQuestModal() {
+            document.getElementById('quest-modal-title').textContent = 'Forjar Nuevo Hábito';
+            document.getElementById('quest-edit-id').value = '';
+            document.getElementById('quest-name').value = '';
+            const defaultTime = currentFilter !== 'Todas' ? currentFilter : 'Mañana';
+            document.getElementsByName('quest-time').forEach(r => r.checked = (r.value === defaultTime));
+            document.getElementsByName('quest-stat').forEach(r => r.checked = (r.value === 'Fuerza'));
+            document.getElementsByName('quest-difficulty').forEach(r => r.checked = (r.value === 'Fácil'));
+
+            selectTargetCount(1);
+            document.getElementById('quest-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('quest-name').focus(), 80);
+        }
+
+        function openEditQuestModal(id) {
+            const rawQuest = gameState.quests.find(q => q.id === id);
+            if (!rawQuest) return;
+            const quest = normalizeQuest(rawQuest);
+
+            document.getElementById('quest-modal-title').textContent = 'Editar Hábito';
+            document.getElementById('quest-edit-id').value = quest.id;
+            document.getElementById('quest-name').value = quest.name;
+            document.getElementsByName('quest-stat').forEach(r => r.checked = (r.value === quest.stat));
+            document.getElementsByName('quest-difficulty').forEach(r => r.checked = (r.value === quest.difficulty));
+            document.getElementsByName('quest-time').forEach(r => r.checked = (r.value === quest.time));
+
+            document.getElementById('quest-target-count').value = quest.targetCount;
+            syncQuickTargetChips(quest.targetCount);
+            document.getElementById('quest-custom-xp').value = quest.customXp;
+            document.getElementById('quest-custom-gold').value = quest.customGold;
+
+            document.getElementById('quest-modal').classList.remove('hidden');
+        }
+
+        function closeQuestModal() {
+            document.getElementById('quest-modal').classList.add('hidden');
+        }
+
+        function handleQuestSubmit(e) {
+            e.preventDefault();
+            const editId = document.getElementById('quest-edit-id').value;
+            const name = document.getElementById('quest-name').value.trim();
+            if (!name) return;
+
+            let stat = 'Fuerza';
+            document.getElementsByName('quest-stat').forEach(r => { if (r.checked) stat = r.value; });
+
+            const difficulty = getSelectedDifficulty();
+
+            let time = 'Mañana';
+            document.getElementsByName('quest-time').forEach(r => { if (r.checked) time = r.value; });
+
+            const targetCount = Math.max(1, parseInt(document.getElementById('quest-target-count').value, 10) || 1);
+            const customXp = Math.max(1, parseInt(document.getElementById('quest-custom-xp').value, 10) || 15);
+            const customGold = Math.max(1, parseInt(document.getElementById('quest-custom-gold').value, 10) || 5);
+
+            if (editId) {
+                const existing = gameState.quests.find(q => q.id === editId);
+                if (existing) {
+                    existing.name = name;
+                    existing.stat = stat;
+                    existing.difficulty = difficulty;
+                    existing.time = time;
+                    existing.targetCount = targetCount;
+                    existing.customXp = customXp;
+                    existing.customGold = customGold;
+                    if ((existing.currentCount || 0) >= targetCount) {
+                        existing.currentCount = targetCount;
+                        existing.completed = true;
+                    } else {
+                        existing.completed = false;
+                    }
+                }
+                showToast('✏️', 'Hábito actualizado');
+            } else {
+                gameState.quests.push(normalizeQuest({
+                    id: 'q_' + Date.now(),
+                    name,
+                    stat,
+                    difficulty,
+                    time,
+                    targetCount,
+                    currentCount: 0,
+                    customXp,
+                    customGold,
+                    completed: false
+                }));
+                showToast(stat === 'Negocio' ? '💰' : '⚔️', targetCount > 1 ? `¡Hábito (${targetCount}x/día) creado!` : '¡Nuevo hábito añadido!');
+            }
+
+            saveGame();
+            renderQuests();
+            closeQuestModal();
+        }
+
+        function openSideQuestModal() {
+            document.getElementById('sidequest-name').value = '';
+            document.getElementById('sidequest-desc').value = '';
+            document.getElementById('sidequest-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('sidequest-name').focus(), 80);
+        }
+
+        function closeSideQuestModal() {
+            document.getElementById('sidequest-modal').classList.add('hidden');
+        }
+
+        function handleSideQuestSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('sidequest-name').value.trim();
+            const desc = document.getElementById('sidequest-desc').value.trim();
+            if (!name) return;
+
+            let stat = 'Fuerza';
+            document.getElementsByName('sidequest-stat').forEach(r => { if (r.checked) stat = r.value; });
+
+            let difficulty = 'Normal';
+            document.getElementsByName('sidequest-difficulty').forEach(r => { if (r.checked) difficulty = r.value; });
+
+            gameState.sideQuests.unshift({
+                id: 'sq_' + Date.now(),
+                name,
+                desc,
+                stat,
+                difficulty,
+                completed: false,
+                completedAt: null
+            });
+
+            saveGame();
+            renderSideQuests();
+            closeSideQuestModal();
+            showToast('🛠️', '¡Misión secundaria aceptada!');
+        }
+
+        function openRewardModal() {
+            document.getElementById('reward-name').value = '';
+            document.getElementById('reward-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('reward-name').focus(), 80);
+        }
+
+        function closeRewardModal() {
+            document.getElementById('reward-modal').classList.add('hidden');
+        }
+
+        function handleRewardSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('reward-name').value.trim();
+            const cost = parseInt(document.getElementById('reward-cost').value, 10) || 25;
+            const icon = document.getElementById('reward-icon').value;
+            if (!name) return;
+
+            gameState.rewards.push({
+                id: 'r_' + Date.now(),
+                name,
+                cost,
+                icon
+            });
+
+            saveGame();
+            renderRewards();
+            closeRewardModal();
+            showToast('🎁', 'Recompensa creada en la tienda');
+        }
+
+        function openNameModal() {
+            document.getElementById('hero-name-input').value = gameState.heroName;
+            document.getElementById('name-modal').classList.remove('hidden');
+        }
+
+        function closeNameModal() {
+            document.getElementById('name-modal').classList.add('hidden');
+        }
+
+        function handleNameSubmit(e) {
+            e.preventDefault();
+            const val = document.getElementById('hero-name-input').value.trim();
+            if (val) {
+                gameState.heroName = val;
+                saveGame();
+                renderHero();
+                showToast('⚔️', `¡Salve, ${val}!`);
+            }
+            closeNameModal();
+        }
+
+        function openResetModal() {
+            document.getElementById('reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetModal() {
+            document.getElementById('reset-modal').classList.add('hidden');
+        }
+
+        function confirmResetDay() {
+            gameState.quests.forEach(q => {
+                q.completed = false;
+                q.currentCount = 0;
+            });
+            saveGame();
+            renderQuests();
+            closeResetModal();
+            showToast('🌅', 'Hábitos reiniciados. ¡A subir de nivel!');
+        }
+
+        /* =====================================================================
+           EXPORTAR E IMPORTAR RESPALDO JSON
+           ===================================================================== */
+        function exportBackup() {
+            try {
+                const dataStr = JSON.stringify(gameState, null, 2);
+                const blob = new Blob([dataStr], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `Habitalexx_${gameState.heroName.replace(/\s+/g, '_')}_${getTodayStr()}.json`;
+                document.body.appendChild(a);
+                a.click();
+                a.remove();
+                URL.revokeObjectURL(url);
+                showToast('💾', 'Respaldo JSON descargado');
+            } catch (err) {
+                showToast('⚠️', 'No se pudo exportar el archivo');
+            }
+        }
+
+        function importBackup(event) {
+            const file = event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const imported = JSON.parse(e.target.result);
+                    if (typeof imported.level === 'number' && Array.isArray(imported.quests)) {
+                        gameState = {
+                            ...gameState,
+                            ...imported,
+                            stats: {
+                                Fuerza: 0,
+                                Intelecto: 0,
+                                Disciplina: 0,
+                                Energía: 0,
+                                Negocio: 0,
+                                ...(imported.stats || {})
+                            },
+                            sideQuests: Array.isArray(imported.sideQuests) ? imported.sideQuests : [],
+                            rewards: Array.isArray(imported.rewards) ? imported.rewards : []
+                        };
+                        saveGame();
+                        renderHero();
+                        renderQuests();
+                        renderSideQuests();
+                        renderRewards();
+                        closeNameModal();
+                        showToast('✨', '¡Progreso restaurado con éxito!');
+                    } else {
+                        showToast('⚠️', 'Archivo JSON inválido');
+                    }
+                } catch (err) {
+                    showToast('⚠️', 'Error al leer el respaldo');
+                }
+            };
+            reader.readAsText(file);
+            event.target.value = '';
+        }
+
+        /* =====================================================================
+           UTILIDADES
+           ===================================================================== */
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        let toastTimer = null;
+        function showToast(icon, text) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-icon').textContent = icon;
+            document.getElementById('toast-text').textContent = text;
+            toast.classList.remove('hidden');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+            }, 2600);
+        }
+
+        // Instalación como aplicación (PWA)
+        let deferredInstallPrompt = null;
+        const installButton = document.getElementById('pwa-install-button');
+        window.addEventListener('beforeinstallprompt', (event) => {
+            event.preventDefault();
+            deferredInstallPrompt = event;
+            if (installButton) installButton.hidden = false;
+        });
+        if (installButton) {
+            installButton.addEventListener('click', async () => {
+                if (deferredInstallPrompt) {
+                    deferredInstallPrompt.prompt();
+                    await deferredInstallPrompt.userChoice;
+                    deferredInstallPrompt = null;
+                    installButton.hidden = true;
+                } else {
+                    showToast('📲', 'En Chrome: ⋮ > Añadir a pantalla de inicio');
+                }
+            });
+        }
+        window.addEventListener('appinstalled', () => {
+            if (installButton) installButton.hidden = true;
+            showToast('⚔️', '¡Habitalexx quedó instalada!');
+        });
+        if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./service-worker.js').catch(err => console.error('No se pudo registrar el Service Worker', err));
+            });
+        }
+
+        window.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('current-date').textContent = formatReadableDate();
+            bindQuestDifficultyListeners();
+            loadGame();
+            renderHero();
+            renderQuests();
+            renderSideQuests();
+            renderRewards();
+        });
+    </script>
+</body>
+</html>
